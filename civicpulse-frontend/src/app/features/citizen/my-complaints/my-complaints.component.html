@@ -1,0 +1,82 @@
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <div class="sidebar-role">🏘 Citizen</div>
+    <nav class="sidebar-nav">
+      <a class="nav-item" routerLink="/citizen/dashboard">🏠 Dashboard</a>
+      <a class="nav-item" routerLink="/citizen/submit">✏️ File Complaint</a>
+      <a class="nav-item active" routerLink="/citizen/my-complaints">📋 My Complaints</a>
+      <a class="nav-item" routerLink="/citizen/feedback">⭐ Feedback</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">My Complaints</div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <span>🔍</span>
+          <input placeholder="Search complaints…" (input)="onSearch($any($event.target).value)">
+        </div>
+        <button class="btn-teal btn-sm" (click)="goToSubmit()">+ New Complaint</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div *ngIf="loading" class="loading-wrap"><mat-spinner diameter="36"></mat-spinner></div>
+
+      <ng-container *ngIf="!loading">
+
+        <!-- Status filter chips -->
+        <div class="filter-row">
+          <button *ngFor="let f of filters"
+            class="filter-chip" [class.active]="activeFilter === f.key"
+            (click)="setFilter(f.key)">
+            {{ f.label }} ({{ getCountFor(f.key) }})
+          </button>
+
+          <select class="filter-select" (change)="setCategoryFilter($any($event.target).value)">
+            <option *ngFor="let c of categories" [value]="c">
+              {{ c === 'ALL' ? 'All Categories' : c }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Table -->
+        <div class="card">
+          <table class="data-table" *ngIf="filteredGrievances.length; else empty">
+            <thead>
+              <tr>
+                <th>ID</th><th>Title</th><th>Category</th>
+                <th>Location</th><th>Filed</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let g of filteredGrievances">
+                <td class="mono">#{{ g.grievanceNumber }}</td>
+                <td><strong>{{ g.title }}</strong></td>
+                <td>{{ g.category }}</td>
+                <td class="text-slate">{{ g.location | slice:0:30 }}…</td>
+                <td class="text-slate mono-sm">{{ g.submittedAt | date:'dd MMM' }}</td>
+                <td><span class="status-chip" [ngClass]="getStatusClass(g.status)">{{ g.status | titlecase }}</span></td>
+                <td>
+                  <button class="btn-outline btn-xs" (click)="viewDetail(g)">
+                    {{ isResolved(g) ? 'Feedback' : 'View' }}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <ng-template #empty>
+            <div class="empty-state">
+              No complaints found for this filter.
+              <span class="link-text" (click)="goToSubmit()">File a complaint →</span>
+            </div>
+          </ng-template>
+        </div>
+
+      </ng-container>
+    </div>
+  </main>
+</div>

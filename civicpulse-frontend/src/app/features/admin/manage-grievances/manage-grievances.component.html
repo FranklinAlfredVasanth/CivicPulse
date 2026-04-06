@@ -1,0 +1,188 @@
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <div class="sidebar-role">🛡 Administrator</div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <a class="nav-item" routerLink="/admin/dashboard">🛡 Dashboard</a>
+      <a class="nav-item" routerLink="/admin/analytics">📊 Analytics</a>
+      <div class="nav-section">Manage</div>
+      <a class="nav-item active" routerLink="/admin/manage-grievances">📋 Grievances</a>
+      <a class="nav-item" routerLink="/admin/manage-officers">👥 Officers</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">Grievances — Smart Assignment</div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <span>🔍</span>
+          <input placeholder="Search by ID or title…" (input)="onSearch($any($event.target).value)">
+        </div>
+        <button class="btn-teal btn-sm" (click)="autoAssignAll()">⚡ Auto-Assign All</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div *ngIf="loading" class="loading-wrap"><mat-spinner diameter="36"></mat-spinner></div>
+
+      <ng-container *ngIf="!loading">
+
+        <!-- Filters -->
+        <div class="filter-row">
+          <button *ngFor="let f of statusFilters"
+            class="filter-chip" [class.active]="statusFilter === f.key"
+            (click)="setStatusFilter(f.key)">
+            {{ f.label }} ({{ countStatus(f.key) }})
+          </button>
+          <select class="filter-select" (change)="setDeptFilter($any($event.target).value)">
+            <option *ngFor="let d of deptFilters" [value]="d.key">{{ d.label }}</option>
+          </select>
+        </div>
+
+        <!-- Table -->
+        <div class="card">
+          <table class="data-table" *ngIf="filteredGrievances.length; else noData">
+            <thead>
+              <tr>
+                <th>ID</th><th>Title</th><th>Dept · Zone</th>
+                <th>Priority</th><th>Filed</th><th>Status</th><th>Assignment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let g of filteredGrievances">
+                <td class="mono">#{{ g.grievanceNumber }}</td>
+                <td><strong>{{ g.title }}</strong></td>
+                <td>
+                  <div class="text-sm">{{ g.departmentName || '—' }}</div>
+                  <div class="text-xs text-slate">Zone {{ g.zone }}</div>
+                </td>
+                <td>
+                  <span class="priority-dot" [style.background]="getPriorityColor(g.priority)"></span>
+                  {{ g.priority | titlecase }}
+                </td>
+                <td class="text-slate mono-sm">{{ g.submittedAt | date:'dd MMM' }}</td>
+                <td><span class="status-chip" [ngClass]="getStatusClass(g.status)">{{ g.status | titlecase }}</span></td>
+                <td>
+                  <!-- Already assigned / resolved -->
+                  <ng-container *ngIf="g.status === 'RESOLVED' || g.status === 'CLOSED'">
+                    <span class="text-green text-sm">Closed ✓</span>
+                  </ng-container>
+
+                  <!-- Unassigned — show quick assign + override -->
+                  <ng-container *ngIf="g.status === 'PENDING'">
+                    <div class="assign-cell">
+                      <button class="btn-teal btn-xs" (click)="quickAssign(g)" [disabled]="assigning">
+                        ⚡ Auto-Assign
+                      </button>
+                      <button class="btn-outline btn-xs" (click)="openAssignModal(g)">Override</button>
+                    </div>
+                  </ng-container>
+
+                  <!-- In progress — allow reassign -->
+                  <ng-container *ngIf="g.status === 'IN_PROGRESS' || g.status === 'ASSIGNED'">
+                    <div class="assign-cell">
+                      <span class="assigned-name">👤 {{ g.assignedOfficerName }}</span>
+                      <button class="btn-outline btn-xs" (click)="openAssignModal(g)">Reassign</button>
+                    </div>
+                  </ng-container>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <ng-template #noData>
+            <div class="empty-state">No grievances match the selected filters.</div>
+          </ng-template>
+        </div>
+
+      </ng-container>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       ASSIGNMENT OVERRIDE MODAL
+  ═══════════════════════════════════════ -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <div class="mono modal-gid">#{{ modalGrievance?.grievanceNumber }}</div>
+          <div class="modal-title">{{ modalGrievance?.title }}</div>
+          <div class="modal-meta">
+            {{ modalGrievance?.departmentName }} ·
+            Zone {{ modalGrievance?.zone }} ·
+            {{ modalGrievance?.priority | titlecase }} Priority
+          </div>
+        </div>
+        <button class="close-btn" (click)="closeModal()">✕</button>
+      </div>
+
+      <div *ngIf="loadingEligible" class="loading-wrap" style="min-height:80px;">
+        <mat-spinner diameter="28"></mat-spinner>
+      </div>
+
+      <ng-container *ngIf="!loadingEligible">
+
+        <!-- Engine recommendation -->
+        <div class="rec-box" *ngIf="getRecommendedOfficer() as rec">
+          <div class="rec-label">⚡ Engine Recommendation</div>
+          <div class="rec-content">
+            <div class="rec-avatar" [style.background]="getLoadColor(rec.activeLoad)">
+              {{ rec.avatar }}
+            </div>
+            <div class="rec-info">
+              <div class="rec-name">{{ rec.name }}</div>
+              <div class="rec-reason">
+                {{ rec.matchType === 'ZONE_MATCH' ? '✓ Covers Zone ' + modalGrievance?.zone + ' · Lowest load in zone' : '⚠ No zone officer · Lowest dept. load' }}
+              </div>
+            </div>
+            <div class="rec-load">
+              <span [style.color]="getLoadColor(rec.activeLoad)" class="rec-load-num">{{ rec.activeLoad }}</span>
+              <span class="rec-load-label">active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Officer list -->
+        <div class="officer-list-label">All Eligible Officers — {{ modalGrievance?.departmentName }}</div>
+        <div class="officer-list">
+          <div *ngFor="let o of eligibleOfficers; let i = index"
+            class="officer-row"
+            [class.selected]="selectedOfficerId === o.officerId"
+            (click)="selectedOfficerId = o.officerId">
+            <div class="officer-avatar" [style.background]="getLoadColor(o.activeLoad)">{{ o.avatar }}</div>
+            <div class="officer-info">
+              <div class="officer-name">
+                {{ o.name }}
+                <span class="rec-badge" *ngIf="i === 0">Recommended</span>
+              </div>
+              <div class="officer-zones text-slate text-xs">
+                Zones: {{ o.assignedZones?.join(', ') || '—' }} ·
+                <span [style.color]="o.matchType === 'ZONE_MATCH' ? '#0f766e' : '#64748b'">
+                  {{ o.matchType === 'ZONE_MATCH' ? 'Zone match ✓' : 'Dept. fallback' }}
+                </span>
+              </div>
+            </div>
+            <div class="officer-load-info">
+              <span class="officer-load-num" [style.color]="getLoadColor(o.activeLoad)">{{ o.activeLoad }}</span>
+              <span class="text-xs text-slate">active</span>
+            </div>
+            <div class="radio-check" [class.checked]="selectedOfficerId === o.officerId">
+              <span *ngIf="selectedOfficerId === o.officerId">✓</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal actions -->
+        <div class="modal-actions">
+          <button class="btn-teal" (click)="confirmAssignment()">Confirm Assignment →</button>
+          <button class="btn-outline" (click)="closeModal()">Cancel</button>
+        </div>
+
+      </ng-container>
+    </div>
+  </div>
+
+</div>

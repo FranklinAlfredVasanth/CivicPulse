@@ -1,0 +1,191 @@
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <div class="sidebar-role">🔧 Dept. Officer</div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Work</div>
+      <a class="nav-item" routerLink="/officer/dashboard">🏠 Dashboard</a>
+      <a class="nav-item" routerLink="/officer/assigned">📋 My Assignments</a>
+      <a class="nav-item active" routerLink="/officer/my-performance">📊 My Performance</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">My Department Performance</div>
+      <div class="topbar-right">
+        <select class="filter-select" (change)="onMonthChange($any($event.target).value)">
+          <option *ngFor="let m of months" [value]="m">{{ m }}</option>
+        </select>
+        <button class="btn-teal btn-sm" (click)="downloadReport()">Export My Report</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div *ngIf="loading" class="loading-wrap"><mat-spinner diameter="36"></mat-spinner></div>
+
+      <ng-container *ngIf="!loading && analytics">
+
+        <!-- Header -->
+        <div class="perf-header">
+          <h2 class="page-title">{{ officerName }}</h2>
+          <p class="page-sub">Department Performance · {{ selectedMonth }}</p>
+        </div>
+
+        <!-- KPI cards -->
+        <div class="stat-grid">
+          <div class="stat-card stat-total">
+            <div class="stat-icon">📥</div>
+            <div class="stat-num">{{ analytics.assigned }}</div>
+            <div class="stat-label">Assigned</div>
+          </div>
+          <div class="stat-card stat-resolved">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-num">{{ analytics.avgResolutionDays }}d</div>
+            <div class="stat-label">Avg. Resolution Time</div>
+          </div>
+          <div class="stat-card stat-progress">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-num">{{ analytics.slaCompliance }}%</div>
+            <div class="stat-label">SLA Compliance</div>
+          </div>
+          <div class="stat-card stat-pending">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-num">{{ analytics.avgRating }}</div>
+            <div class="stat-label">Avg. Citizen Rating</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+
+          <!-- Personal stats bar chart -->
+          <div class="card">
+            <div class="card-title">My Stats — {{ selectedMonth }}</div>
+            <div class="bar-chart">
+              <div class="bar-row">
+                <span class="bar-label">Assigned</span>
+                <div class="bar-track"><div class="bar-fill" style="background:#64748b"
+                  [style.width.%]="100"></div></div>
+                <span class="bar-val">{{ analytics.assigned }}</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Resolved</span>
+                <div class="bar-track"><div class="bar-fill" style="background:#16a34a"
+                  [style.width.%]="getBarWidth(analytics.resolved, analytics.assigned)"></div></div>
+                <span class="bar-val">{{ analytics.resolved }}</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">In Progress</span>
+                <div class="bar-track"><div class="bar-fill" style="background:#0f766e"
+                  [style.width.%]="getBarWidth(analytics.inProgress, analytics.assigned)"></div></div>
+                <span class="bar-val">{{ analytics.inProgress }}</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">SLA Breached</span>
+                <div class="bar-track"><div class="bar-fill" style="background:#dc2626"
+                  [style.width.%]="getBarWidth(analytics.slaBreached, analytics.assigned)"></div></div>
+                <span class="bar-val">{{ analytics.slaBreached }}</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Escalated</span>
+                <div class="bar-track"><div class="bar-fill" style="background:#d97706"
+                  [style.width.%]="getBarWidth(analytics.escalated, analytics.assigned)"></div></div>
+                <span class="bar-val">{{ analytics.escalated }}</span>
+              </div>
+            </div>
+
+            <!-- Top performer badge -->
+            <div class="perf-badge" *ngIf="analytics.slaCompliance >= 85">
+              🏅 <strong>Strong performer</strong> this month — {{ analytics.slaCompliance }}% SLA compliance.
+            </div>
+          </div>
+
+          <!-- SLA donut -->
+          <div class="card">
+            <div class="card-title">SLA Compliance — {{ selectedMonth }}</div>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 120 120" width="130" height="130">
+                <circle cx="60" cy="60" r="45" fill="none" stroke="#e2ded5" stroke-width="18"/>
+                <circle cx="60" cy="60" r="45" fill="none"
+                  [attr.stroke]="getSlaColor(analytics.slaCompliance)"
+                  stroke-width="18"
+                  [attr.stroke-dasharray]="(analytics.slaCompliance / 100 * 282) + ' 282'"
+                  stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+                <text x="60" y="56" text-anchor="middle" font-family="sans-serif"
+                  font-size="15" font-weight="700" fill="#0d1117">
+                  {{ analytics.slaCompliance }}%
+                </text>
+                <text x="60" y="70" text-anchor="middle" font-family="sans-serif"
+                  font-size="8" fill="#64748b">SLA met</text>
+              </svg>
+              <div class="donut-legend">
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:#16a34a"></div>
+                  <div>
+                    <div class="legend-num">{{ analytics.resolved }} On-Time</div>
+                    <div class="legend-sub">Resolved within SLA</div>
+                  </div>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:#dc2626"></div>
+                  <div>
+                    <div class="legend-num">{{ analytics.slaBreached }} Breached</div>
+                    <div class="legend-sub">Exceeded deadline</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Monthly trend bars -->
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-title">Monthly Trend — Assignments Received</div>
+          <div class="trend-bars">
+            <div *ngFor="let t of analytics.monthlyTrend" class="trend-bar-col">
+              <div class="trend-bar-wrap">
+                <div class="trend-bar-fill"
+                  [style.height.%]="getBarWidth(t.count, getMaxTrend())"
+                  [class.current-month]="t.month === selectedMonth.split(' ')[0]">
+                </div>
+              </div>
+              <div class="trend-month"
+                [style.color]="t.month === selectedMonth.split(' ')[0] ? '#0f766e' : '#64748b'">
+                {{ t.month }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent resolved -->
+        <div class="card">
+          <div class="card-title">
+            Recently Resolved by Me
+            <span class="card-subtitle">{{ analytics.resolved }} total this month</span>
+          </div>
+          <table class="data-table" *ngIf="analytics.recentResolved?.length; else noData">
+            <thead>
+              <tr><th>ID</th><th>Issue</th><th>Resolved On</th><th>Time Taken</th><th>Rating</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of analytics.recentResolved">
+                <td class="mono">#{{ r.grievanceNumber }}</td>
+                <td>{{ r.title }}</td>
+                <td class="mono-sm text-slate">{{ r.resolvedAt | date:'dd MMM' }}</td>
+                <td class="mono-sm" [style.color]="r.daysTaken <= 2 ? '#16a34a' : '#d97706'">
+                  {{ r.daysTaken }}d
+                </td>
+                <td class="star-rating">{{ getRatingStars(r.rating) }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <ng-template #noData>
+            <div class="empty-state">No resolved complaints this month yet.</div>
+          </ng-template>
+        </div>
+
+      </ng-container>
+    </div>
+  </main>
+</div>

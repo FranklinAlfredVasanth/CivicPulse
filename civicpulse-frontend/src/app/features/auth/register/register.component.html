@@ -1,0 +1,156 @@
+<div class="auth-wrapper">
+
+  <div class="auth-left">
+    <div class="auth-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <p class="auth-tagline">
+      Join thousands of citizens making their city better — one complaint at a time.
+    </p>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-card">
+
+      <button class="back-btn" (click)="goToLogin()">← Back to Login</button>
+      <h2 class="auth-title">Create Account</h2>
+      <p class="auth-subtitle">Register as a citizen of CivicPulse</p>
+
+      <!-- Error banner -->
+      <div class="error-banner" *ngIf="errorMessage">⚠ {{ errorMessage }}</div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+        <!-- Name row -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" formControlName="firstName"
+              placeholder="Ravi"
+              [class.input-error]="f['firstName'].invalid && f['firstName'].touched">
+            <span class="field-error" *ngIf="f['firstName'].invalid && f['firstName'].touched">
+              Enter your first name.
+            </span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" formControlName="lastName"
+              placeholder="Kumar"
+              [class.input-error]="f['lastName'].invalid && f['lastName'].touched">
+            <span class="field-error" *ngIf="f['lastName'].invalid && f['lastName'].touched">
+              Enter your last name.
+            </span>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" formControlName="email"
+            placeholder="ravi@email.com"
+            [class.input-error]="f['email'].invalid && f['email'].touched">
+          <span class="field-error" *ngIf="f['email'].invalid && f['email'].touched">
+            Enter a valid email address.
+          </span>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label>
+          <div class="phone-row">
+            <select class="form-select" formControlName="countryCode">
+              <option *ngFor="let c of countryCodes" [value]="c">{{ c }}</option>
+            </select>
+            <input class="form-input" type="tel" formControlName="phone"
+              placeholder="98765 43210"
+              [class.input-error]="f['phone'].invalid && f['phone'].touched">
+          </div>
+          <span class="field-error" *ngIf="f['phone'].invalid && f['phone'].touched">
+            Enter a valid 10-digit mobile number.
+          </span>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+          <label class="form-label">Residential Address</label>
+          <textarea class="form-textarea" formControlName="address"
+            placeholder="Door no., Street, Area, City"
+            [class.input-error]="f['address'].invalid && f['address'].touched"></textarea>
+          <span class="field-error" *ngIf="f['address'].invalid && f['address'].touched">
+            Enter your full residential address.
+          </span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label">Create Password</label>
+          <div class="input-icon-wrap">
+            <input class="form-input" [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Min. 8 characters"
+              (input)="onPasswordInput($any($event.target).value)"
+              [class.input-error]="f['password'].invalid && f['password'].touched">
+            <span class="input-icon" (click)="togglePassword()">
+              {{ showPassword ? '🙈' : '👁' }}
+            </span>
+          </div>
+          <!-- Strength bar -->
+          <div class="strength-bar-track" *ngIf="f['password'].value">
+            <div class="strength-bar-fill"
+              [style.width.%]="pwdStrength * 25"
+              [style.background]="pwdStrengthColors[pwdStrength]">
+            </div>
+          </div>
+          <span class="strength-label" *ngIf="f['password'].value"
+            [style.color]="pwdStrengthColors[pwdStrength]">
+            {{ pwdStrengthLabels[pwdStrength] }}
+          </span>
+          <span class="field-error" *ngIf="f['password'].invalid && f['password'].touched">
+            Password must be at least 8 characters.
+          </span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label class="form-label">Confirm Password</label>
+          <div class="input-icon-wrap">
+            <input class="form-input" [type]="showConfirm ? 'text' : 'password'"
+              formControlName="confirmPwd"
+              placeholder="Re-enter password"
+              [class.input-error]="(f['confirmPwd'].touched && registerForm.hasError('passwordMismatch'))">
+            <span class="input-icon" (click)="toggleConfirm()">
+              {{ showConfirm ? '🙈' : '👁' }}
+            </span>
+          </div>
+          <span class="field-error"
+            *ngIf="f['confirmPwd'].touched && registerForm.hasError('passwordMismatch')">
+            Passwords do not match.
+          </span>
+        </div>
+
+        <!-- Terms -->
+        <div class="terms-row">
+          <input type="checkbox" id="terms" formControlName="terms">
+          <label for="terms">
+            I agree to the <span class="link-text">Terms of Service</span>
+            and <span class="link-text">Privacy Policy</span>
+          </label>
+        </div>
+        <span class="field-error"
+          *ngIf="f['terms'].invalid && f['terms'].touched">
+          You must accept the terms to continue.
+        </span>
+
+        <button class="btn-primary" type="submit" [disabled]="loading">
+          <span *ngIf="!loading">Create Account &amp; Verify Email →</span>
+          <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+        </button>
+
+      </form>
+
+      <p class="login-link">
+        Already have an account?
+        <span class="link-text" (click)="goToLogin()">Sign in</span>
+      </p>
+
+    </div>
+  </div>
+</div>

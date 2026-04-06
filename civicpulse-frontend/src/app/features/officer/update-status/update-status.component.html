@@ -1,0 +1,146 @@
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <div class="sidebar-role">🔧 Dept. Officer</div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Work</div>
+      <a class="nav-item" routerLink="/officer/dashboard">🏠 Dashboard</a>
+      <a class="nav-item active" routerLink="/officer/assigned">📋 My Assignments</a>
+      <a class="nav-item" routerLink="/officer/my-performance">📊 My Performance</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <button class="back-btn" (click)="goBack()">← My Assignments</button>
+      <div class="topbar-title" *ngIf="grievance">#{{ grievance.grievanceNumber }}</div>
+    </div>
+
+    <div class="content">
+      <div *ngIf="loading" class="loading-wrap"><mat-spinner diameter="36"></mat-spinner></div>
+
+      <ng-container *ngIf="!loading && grievance">
+        <div class="two-col">
+
+          <!-- LEFT: Grievance detail -->
+          <div class="card detail-card">
+            <div class="detail-id">{{ grievance.grievanceNumber }}</div>
+            <h2 class="detail-title">{{ grievance.title }}</h2>
+            <span class="status-chip" [ngClass]="getStatusClass(grievance.status)">
+              {{ grievance.status | titlecase }}
+            </span>
+
+            <div class="meta-grid">
+              <div class="meta-item"><span class="meta-lbl">Location</span><strong>{{ grievance.location }}</strong></div>
+              <div class="meta-item"><span class="meta-lbl">Priority</span>
+                <strong [style.color]="grievance.priority === 'CRITICAL' || grievance.priority === 'HIGH' ? '#dc2626' : '#d97706'">
+                  {{ grievance.priority | titlecase }}
+                </strong>
+              </div>
+              <div class="meta-item"><span class="meta-lbl">SLA Deadline</span>
+                <strong style="color:#d97706">{{ grievance.slaDeadline ? (grievance.slaDeadline | date:'dd MMM yyyy') : '—' }}</strong>
+              </div>
+              <div class="meta-item"><span class="meta-lbl">Citizen</span><strong>{{ grievance.citizenName }}</strong></div>
+              <div class="meta-item"><span class="meta-lbl">Filed</span><strong>{{ grievance.submittedAt | date:'dd MMM yyyy' }}</strong></div>
+              <div class="meta-item"><span class="meta-lbl">Department</span><strong>{{ grievance.departmentName }}</strong></div>
+            </div>
+
+            <!-- Progress tracker -->
+            <div class="section-lbl">Progress</div>
+            <div class="progress-track">
+              <div *ngFor="let step of steps; let i = index"
+                class="progress-step"
+                [class.done]="i < getCurrentStep()"
+                [class.current]="i === getCurrentStep()">
+                <div class="step-dot">{{ i < getCurrentStep() ? '✓' : (i === getCurrentStep() ? '⚙' : i+1) }}</div>
+                <div class="step-label">{{ step }}</div>
+              </div>
+            </div>
+
+            <div class="section-lbl" style="margin-top:20px;">Description</div>
+            <p class="description">{{ grievance.description }}</p>
+
+            <!-- Citizen's photo evidence -->
+            <div *ngIf="grievance.photoUrl" style="margin-top:14px;">
+              <div class="section-lbl">Citizen's Photo Evidence</div>
+              <img [src]="grievance.photoUrl" class="evidence-photo" alt="Evidence">
+            </div>
+          </div>
+
+          <!-- RIGHT: Update form -->
+          <div class="card update-card">
+            <div class="card-title">Update Progress</div>
+
+            <form [formGroup]="updateForm" (ngSubmit)="onSubmit()">
+
+              <!-- Status selection -->
+              <div class="form-group">
+                <label class="form-label">New Status *</label>
+                <div class="status-options">
+                  <label *ngFor="let s of statusOptions"
+                    class="status-option"
+                    [class.selected]="f['status'].value === s.value">
+                    <input type="radio" formControlName="status" [value]="s.value" style="display:none">
+                    <span [style.color]="s.color">{{ s.label }}</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Resolution note -->
+              <div class="form-group">
+                <label class="form-label">Resolution / Progress Notes *</label>
+                <textarea class="form-textarea" formControlName="resolutionNote"
+                  placeholder="Describe the work done, parts replaced, personnel involved, findings…"
+                  [class.input-error]="f['resolutionNote'].invalid && f['resolutionNote'].touched">
+                </textarea>
+                <span class="field-error"
+                  *ngIf="f['resolutionNote'].invalid && f['resolutionNote'].touched">
+                  Please add at least 10 characters of notes.
+                </span>
+              </div>
+
+              <!-- Work proof photo -->
+              <div class="form-group">
+                <label class="form-label">
+                  Work Proof Photo
+                  <span class="lbl-note">{{ f['status'].value === 'RESOLVED' ? '(required for resolution)' : '(optional)' }}</span>
+                </label>
+
+                <div class="upload-zone" *ngIf="!photoPreview" (click)="photoInput.click()">
+                  <input #photoInput type="file" accept="image/jpeg,image/png,image/webp"
+                    style="display:none" (change)="onFileSelected($event)">
+                  <div class="upload-icon">📷</div>
+                  <p><span class="link-text">Click to upload</span> proof of work photo</p>
+                  <p class="upload-note">JPG / PNG / WEBP · Max 5 MB</p>
+                </div>
+
+                <div class="photo-preview-box" *ngIf="photoPreview">
+                  <img [src]="photoPreview" class="preview-img" alt="preview">
+                  <div class="preview-info">
+                    <strong>{{ selectedFile?.name }}</strong>
+                    <span class="meta-lbl">{{ photoSizeStr }}</span>
+                  </div>
+                  <button type="button" class="btn-outline btn-xs" (click)="removePhoto()">Remove ✕</button>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="form-actions">
+                <button class="btn-teal" type="submit" [disabled]="submitting">
+                  <span *ngIf="!submitting">
+                    {{ f['status'].value === 'RESOLVED' ? '✅ Mark as Resolved' : '⚙ Save Progress' }}
+                  </span>
+                  <mat-spinner *ngIf="submitting" diameter="18"></mat-spinner>
+                </button>
+                <button type="button" class="btn-outline" (click)="goBack()">Cancel</button>
+                <button type="button" class="btn-escalate" (click)="escalate()">Escalate to Admin</button>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </ng-container>
+    </div>
+  </main>
+</div>

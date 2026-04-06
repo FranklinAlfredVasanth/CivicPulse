@@ -1,0 +1,88 @@
+.otp-wrapper {
+  min-height: 100vh; background: #f5f2eb;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Sans', sans-serif; padding: 24px;
+}
+.otp-card {
+  background: #fff; border-radius: 16px;
+  padding: 40px; width: 100%; max-width: 440px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  text-align: center;
+}
+.back-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 13px; color: #64748b;
+  display: flex; align-items: center; gap: 4px;
+  font-family: 'DM Sans', sans-serif; margin-bottom: 20px;
+}
+.back-btn:hover { color: #0f766e; }
+
+.otp-icon  { font-size: 44px; margin-bottom: 14px; }
+.otp-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 700;
+  color: #0d1117; margin-bottom: 8px;
+}
+.otp-subtitle {
+  font-size: 13px; color: #64748b;
+  line-height: 1.7; margin-bottom: 24px;
+}
+.otp-subtitle strong { color: #0d1117; }
+
+.form-label {
+  font-size: 11px; font-weight: 600;
+  color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+/* OTP boxes */
+.otp-boxes {
+  display: flex; gap: 10px;
+  justify-content: center; margin-bottom: 16px;
+}
+.otp-box {
+  width: 46px; height: 54px;
+  border: 2px solid #e2ded5; border-radius: 10px;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px; font-weight: 700;
+  color: #0d1117; background: #fff;
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.otp-box:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15,118,110,0.12);
+}
+.otp-box.filled { border-color: #0f766e; background: #ccfbf1; }
+
+.otp-timer {
+  font-size: 13px; color: #64748b;
+  margin-bottom: 20px;
+}
+.countdown {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700; color: #0f766e;
+}
+
+.btn-primary {
+  width: 100%; padding: 12px;
+  background: #0f766e; color: #fff;
+  border: none; border-radius: 8px;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; font-family: 'Syne', sans-serif;
+  transition: background 0.2s; margin-bottom: 14px;
+  display: flex; align-items: center;
+  justify-content: center; gap: 8px;
+}
+.btn-primary:hover:not(:disabled) { background: #0d6b63; }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.resend-row { font-size: 13px; color: #64748b; }
+.link-text  { color: #0f766e; cursor: pointer; font-weight: 600; }
+.link-text.disabled { color: #94a3b8; cursor: not-allowed; }
+
+.error-banner {
+  background: #fee2e2; color: #dc2626;
+  border: 1px solid rgba(220,38,38,0.2);
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 12px; margin-bottom: 16px;
+}

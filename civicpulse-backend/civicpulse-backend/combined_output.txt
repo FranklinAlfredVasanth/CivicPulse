@@ -1,0 +1,2710 @@
+﻿
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\.gitattributes ---
+
+/mvnw text eol=lf
+*.cmd text eol=crlf
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\.gitignore ---
+
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\HELP.md ---
+
+# Getting Started
+
+### Reference Documentation
+For further reference, please consider the following sections:
+
+* [Official Apache Maven documentation](https://maven.apache.org/guides/index.html)
+* [Spring Boot Maven Plugin Reference Guide](https://docs.spring.io/spring-boot/4.0.4/maven-plugin)
+* [Create an OCI image](https://docs.spring.io/spring-boot/4.0.4/maven-plugin/build-image.html)
+* [Spring Web](https://docs.spring.io/spring-boot/4.0.4/reference/web/servlet.html)
+* [Spring Security](https://docs.spring.io/spring-boot/4.0.4/reference/web/spring-security.html)
+* [Spring Data JPA](https://docs.spring.io/spring-boot/4.0.4/reference/data/sql.html#data.sql.jpa-and-spring-data)
+
+### Guides
+The following guides illustrate how to use some features concretely:
+
+* [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
+* [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
+* [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
+* [Securing a Web Application](https://spring.io/guides/gs/securing-web/)
+* [Spring Boot and OAuth2](https://spring.io/guides/tutorials/spring-boot-oauth2/)
+* [Authenticating a User with LDAP](https://spring.io/guides/gs/authenticating-ldap/)
+* [Accessing Data with JPA](https://spring.io/guides/gs/accessing-data-jpa/)
+* [Accessing data with MySQL](https://spring.io/guides/gs/accessing-data-mysql/)
+
+### Maven Parent overrides
+
+Due to Maven's design, elements are inherited from the parent POM to the project POM.
+While most of the inheritance is fine, it also inherits unwanted elements like `<license>` and `<developers>` from the parent.
+To prevent this, the project POM contains empty overrides for these elements.
+If you manually switch to a different parent and actually want the inheritance, you need to remove those overrides.
+
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\mvnw ---
+
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+# ----------------------------------------------------------------------------
+
+# ----------------------------------------------------------------------------
+# Apache Maven Wrapper startup batch script, version 3.3.4
+#
+# Optional ENV vars
+# -----------------
+#   JAVA_HOME - location of a JDK home dir, required when download maven via java source
+#   MVNW_REPOURL - repo url base for downloading maven distribution
+#   MVNW_USERNAME/MVNW_PASSWORD - user and password for downloading maven
+#   MVNW_VERBOSE - true: enable verbose log; debug: trace the mvnw script; others: silence the output
+# ----------------------------------------------------------------------------
+
+set -euf
+[ "${MVNW_VERBOSE-}" != debug ] || set -x
+
+# OS specific support.
+native_path() { printf %s\\n "$1"; }
+case "$(uname)" in
+CYGWIN* | MINGW*)
+  [ -z "${JAVA_HOME-}" ] || JAVA_HOME="$(cygpath --unix "$JAVA_HOME")"
+  native_path() { cygpath --path --windows "$1"; }
+  ;;
+esac
+
+# set JAVACMD and JAVACCMD
+set_java_home() {
+  # For Cygwin and MinGW, ensure paths are in Unix format before anything is touched
+  if [ -n "${JAVA_HOME-}" ]; then
+    if [ -x "$JAVA_HOME/jre/sh/java" ]; then
+      # IBM's JDK on AIX uses strange locations for the executables
+      JAVACMD="$JAVA_HOME/jre/sh/java"
+      JAVACCMD="$JAVA_HOME/jre/sh/javac"
+    else
+      JAVACMD="$JAVA_HOME/bin/java"
+      JAVACCMD="$JAVA_HOME/bin/javac"
+
+      if [ ! -x "$JAVACMD" ] || [ ! -x "$JAVACCMD" ]; then
+        echo "The JAVA_HOME environment variable is not defined correctly, so mvnw cannot run." >&2
+        echo "JAVA_HOME is set to \"$JAVA_HOME\", but \"\$JAVA_HOME/bin/java\" or \"\$JAVA_HOME/bin/javac\" does not exist." >&2
+        return 1
+      fi
+    fi
+  else
+    JAVACMD="$(
+      'set' +e
+      'unset' -f command 2>/dev/null
+      'command' -v java
+    )" || :
+    JAVACCMD="$(
+      'set' +e
+      'unset' -f command 2>/dev/null
+      'command' -v javac
+    )" || :
+
+    if [ ! -x "${JAVACMD-}" ] || [ ! -x "${JAVACCMD-}" ]; then
+      echo "The java/javac command does not exist in PATH nor is JAVA_HOME set, so mvnw cannot run." >&2
+      return 1
+    fi
+  fi
+}
+
+# hash string like Java String::hashCode
+hash_string() {
+  str="${1:-}" h=0
+  while [ -n "$str" ]; do
+    char="${str%"${str#?}"}"
+    h=$(((h * 31 + $(LC_CTYPE=C printf %d "'$char")) % 4294967296))
+    str="${str#?}"
+  done
+  printf %x\\n $h
+}
+
+verbose() { :; }
+[ "${MVNW_VERBOSE-}" != true ] || verbose() { printf %s\\n "${1-}"; }
+
+die() {
+  printf %s\\n "$1" >&2
+  exit 1
+}
+
+trim() {
+  # MWRAPPER-139:
+  #   Trims trailing and leading whitespace, carriage returns, tabs, and linefeeds.
+  #   Needed for removing poorly interpreted newline sequences when running in more
+  #   exotic environments such as mingw bash on Windows.
+  printf "%s" "${1}" | tr -d '[:space:]'
+}
+
+scriptDir="$(dirname "$0")"
+scriptName="$(basename "$0")"
+
+# parse distributionUrl and optional distributionSha256Sum, requires .mvn/wrapper/maven-wrapper.properties
+while IFS="=" read -r key value; do
+  case "${key-}" in
+  distributionUrl) distributionUrl=$(trim "${value-}") ;;
+  distributionSha256Sum) distributionSha256Sum=$(trim "${value-}") ;;
+  esac
+done <"$scriptDir/.mvn/wrapper/maven-wrapper.properties"
+[ -n "${distributionUrl-}" ] || die "cannot read distributionUrl property in $scriptDir/.mvn/wrapper/maven-wrapper.properties"
+
+case "${distributionUrl##*/}" in
+maven-mvnd-*bin.*)
+  MVN_CMD=mvnd.sh _MVNW_REPO_PATTERN=/maven/mvnd/
+  case "${PROCESSOR_ARCHITECTURE-}${PROCESSOR_ARCHITEW6432-}:$(uname -a)" in
+  *AMD64:CYGWIN* | *AMD64:MINGW*) distributionPlatform=windows-amd64 ;;
+  :Darwin*x86_64) distributionPlatform=darwin-amd64 ;;
+  :Darwin*arm64) distributionPlatform=darwin-aarch64 ;;
+  :Linux*x86_64*) distributionPlatform=linux-amd64 ;;
+  *)
+    echo "Cannot detect native platform for mvnd on $(uname)-$(uname -m), use pure java version" >&2
+    distributionPlatform=linux-amd64
+    ;;
+  esac
+  distributionUrl="${distributionUrl%-bin.*}-$distributionPlatform.zip"
+  ;;
+maven-mvnd-*) MVN_CMD=mvnd.sh _MVNW_REPO_PATTERN=/maven/mvnd/ ;;
+*) MVN_CMD="mvn${scriptName#mvnw}" _MVNW_REPO_PATTERN=/org/apache/maven/ ;;
+esac
+
+# apply MVNW_REPOURL and calculate MAVEN_HOME
+# maven home pattern: ~/.m2/wrapper/dists/{apache-maven-<version>,maven-mvnd-<version>-<platform>}/<hash>
+[ -z "${MVNW_REPOURL-}" ] || distributionUrl="$MVNW_REPOURL$_MVNW_REPO_PATTERN${distributionUrl#*"$_MVNW_REPO_PATTERN"}"
+distributionUrlName="${distributionUrl##*/}"
+distributionUrlNameMain="${distributionUrlName%.*}"
+distributionUrlNameMain="${distributionUrlNameMain%-bin}"
+MAVEN_USER_HOME="${MAVEN_USER_HOME:-${HOME}/.m2}"
+MAVEN_HOME="${MAVEN_USER_HOME}/wrapper/dists/${distributionUrlNameMain-}/$(hash_string "$distributionUrl")"
+
+exec_maven() {
+  unset MVNW_VERBOSE MVNW_USERNAME MVNW_PASSWORD MVNW_REPOURL || :
+  exec "$MAVEN_HOME/bin/$MVN_CMD" "$@" || die "cannot exec $MAVEN_HOME/bin/$MVN_CMD"
+}
+
+if [ -d "$MAVEN_HOME" ]; then
+  verbose "found existing MAVEN_HOME at $MAVEN_HOME"
+  exec_maven "$@"
+fi
+
+case "${distributionUrl-}" in
+*?-bin.zip | *?maven-mvnd-?*-?*.zip) ;;
+*) die "distributionUrl is not valid, must match *-bin.zip or maven-mvnd-*.zip, but found '${distributionUrl-}'" ;;
+esac
+
+# prepare tmp dir
+if TMP_DOWNLOAD_DIR="$(mktemp -d)" && [ -d "$TMP_DOWNLOAD_DIR" ]; then
+  clean() { rm -rf -- "$TMP_DOWNLOAD_DIR"; }
+  trap clean HUP INT TERM EXIT
+else
+  die "cannot create temp dir"
+fi
+
+mkdir -p -- "${MAVEN_HOME%/*}"
+
+# Download and Install Apache Maven
+verbose "Couldn't find MAVEN_HOME, downloading and installing it ..."
+verbose "Downloading from: $distributionUrl"
+verbose "Downloading to: $TMP_DOWNLOAD_DIR/$distributionUrlName"
+
+# select .zip or .tar.gz
+if ! command -v unzip >/dev/null; then
+  distributionUrl="${distributionUrl%.zip}.tar.gz"
+  distributionUrlName="${distributionUrl##*/}"
+fi
+
+# verbose opt
+__MVNW_QUIET_WGET=--quiet __MVNW_QUIET_CURL=--silent __MVNW_QUIET_UNZIP=-q __MVNW_QUIET_TAR=''
+[ "${MVNW_VERBOSE-}" != true ] || __MVNW_QUIET_WGET='' __MVNW_QUIET_CURL='' __MVNW_QUIET_UNZIP='' __MVNW_QUIET_TAR=v
+
+# normalize http auth
+case "${MVNW_PASSWORD:+has-password}" in
+'') MVNW_USERNAME='' MVNW_PASSWORD='' ;;
+has-password) [ -n "${MVNW_USERNAME-}" ] || MVNW_USERNAME='' MVNW_PASSWORD='' ;;
+esac
+
+if [ -z "${MVNW_USERNAME-}" ] && command -v wget >/dev/null; then
+  verbose "Found wget ... using wget"
+  wget ${__MVNW_QUIET_WGET:+"$__MVNW_QUIET_WGET"} "$distributionUrl" -O "$TMP_DOWNLOAD_DIR/$distributionUrlName" || die "wget: Failed to fetch $distributionUrl"
+elif [ -z "${MVNW_USERNAME-}" ] && command -v curl >/dev/null; then
+  verbose "Found curl ... using curl"
+  curl ${__MVNW_QUIET_CURL:+"$__MVNW_QUIET_CURL"} -f -L -o "$TMP_DOWNLOAD_DIR/$distributionUrlName" "$distributionUrl" || die "curl: Failed to fetch $distributionUrl"
+elif set_java_home; then
+  verbose "Falling back to use Java to download"
+  javaSource="$TMP_DOWNLOAD_DIR/Downloader.java"
+  targetZip="$TMP_DOWNLOAD_DIR/$distributionUrlName"
+  cat >"$javaSource" <<-END
+	public class Downloader extends java.net.Authenticator
+	{
+	  protected java.net.PasswordAuthentication getPasswordAuthentication()
+	  {
+	    return new java.net.PasswordAuthentication( System.getenv( "MVNW_USERNAME" ), System.getenv( "MVNW_PASSWORD" ).toCharArray() );
+	  }
+	  public static void main( String[] args ) throws Exception
+	  {
+	    setDefault( new Downloader() );
+	    java.nio.file.Files.copy( java.net.URI.create( args[0] ).toURL().openStream(), java.nio.file.Paths.get( args[1] ).toAbsolutePath().normalize() );
+	  }
+	}
+	END
+  # For Cygwin/MinGW, switch paths to Windows format before running javac and java
+  verbose " - Compiling Downloader.java ..."
+  "$(native_path "$JAVACCMD")" "$(native_path "$javaSource")" || die "Failed to compile Downloader.java"
+  verbose " - Running Downloader.java ..."
+  "$(native_path "$JAVACMD")" -cp "$(native_path "$TMP_DOWNLOAD_DIR")" Downloader "$distributionUrl" "$(native_path "$targetZip")"
+fi
+
+# If specified, validate the SHA-256 sum of the Maven distribution zip file
+if [ -n "${distributionSha256Sum-}" ]; then
+  distributionSha256Result=false
+  if [ "$MVN_CMD" = mvnd.sh ]; then
+    echo "Checksum validation is not supported for maven-mvnd." >&2
+    echo "Please disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties." >&2
+    exit 1
+  elif command -v sha256sum >/dev/null; then
+    if echo "$distributionSha256Sum  $TMP_DOWNLOAD_DIR/$distributionUrlName" | sha256sum -c - >/dev/null 2>&1; then
+      distributionSha256Result=true
+    fi
+  elif command -v shasum >/dev/null; then
+    if echo "$distributionSha256Sum  $TMP_DOWNLOAD_DIR/$distributionUrlName" | shasum -a 256 -c >/dev/null 2>&1; then
+      distributionSha256Result=true
+    fi
+  else
+    echo "Checksum validation was requested but neither 'sha256sum' or 'shasum' are available." >&2
+    echo "Please install either command, or disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties." >&2
+    exit 1
+  fi
+  if [ $distributionSha256Result = false ]; then
+    echo "Error: Failed to validate Maven distribution SHA-256, your Maven distribution might be compromised." >&2
+    echo "If you updated your Maven version, you need to update the specified distributionSha256Sum property." >&2
+    exit 1
+  fi
+fi
+
+# unzip and move
+if command -v unzip >/dev/null; then
+  unzip ${__MVNW_QUIET_UNZIP:+"$__MVNW_QUIET_UNZIP"} "$TMP_DOWNLOAD_DIR/$distributionUrlName" -d "$TMP_DOWNLOAD_DIR" || die "failed to unzip"
+else
+  tar xzf${__MVNW_QUIET_TAR:+"$__MVNW_QUIET_TAR"} "$TMP_DOWNLOAD_DIR/$distributionUrlName" -C "$TMP_DOWNLOAD_DIR" || die "failed to untar"
+fi
+
+# Find the actual extracted directory name (handles snapshots where filename != directory name)
+actualDistributionDir=""
+
+# First try the expected directory name (for regular distributions)
+if [ -d "$TMP_DOWNLOAD_DIR/$distributionUrlNameMain" ]; then
+  if [ -f "$TMP_DOWNLOAD_DIR/$distributionUrlNameMain/bin/$MVN_CMD" ]; then
+    actualDistributionDir="$distributionUrlNameMain"
+  fi
+fi
+
+# If not found, search for any directory with the Maven executable (for snapshots)
+if [ -z "$actualDistributionDir" ]; then
+  # enable globbing to iterate over items
+  set +f
+  for dir in "$TMP_DOWNLOAD_DIR"/*; do
+    if [ -d "$dir" ]; then
+      if [ -f "$dir/bin/$MVN_CMD" ]; then
+        actualDistributionDir="$(basename "$dir")"
+        break
+      fi
+    fi
+  done
+  set -f
+fi
+
+if [ -z "$actualDistributionDir" ]; then
+  verbose "Contents of $TMP_DOWNLOAD_DIR:"
+  verbose "$(ls -la "$TMP_DOWNLOAD_DIR")"
+  die "Could not find Maven distribution directory in extracted archive"
+fi
+
+verbose "Found extracted Maven distribution directory: $actualDistributionDir"
+printf %s\\n "$distributionUrl" >"$TMP_DOWNLOAD_DIR/$actualDistributionDir/mvnw.url"
+mv -- "$TMP_DOWNLOAD_DIR/$actualDistributionDir" "$MAVEN_HOME" || [ -d "$MAVEN_HOME" ] || die "fail to move MAVEN_HOME"
+
+clean || :
+exec_maven "$@"
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\mvnw.cmd ---
+
+<# : batch portion
+@REM ----------------------------------------------------------------------------
+@REM Licensed to the Apache Software Foundation (ASF) under one
+@REM or more contributor license agreements.  See the NOTICE file
+@REM distributed with this work for additional information
+@REM regarding copyright ownership.  The ASF licenses this file
+@REM to you under the Apache License, Version 2.0 (the
+@REM "License"); you may not use this file except in compliance
+@REM with the License.  You may obtain a copy of the License at
+@REM
+@REM    http://www.apache.org/licenses/LICENSE-2.0
+@REM
+@REM Unless required by applicable law or agreed to in writing,
+@REM software distributed under the License is distributed on an
+@REM "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+@REM KIND, either express or implied.  See the License for the
+@REM specific language governing permissions and limitations
+@REM under the License.
+@REM ----------------------------------------------------------------------------
+
+@REM ----------------------------------------------------------------------------
+@REM Apache Maven Wrapper startup batch script, version 3.3.4
+@REM
+@REM Optional ENV vars
+@REM   MVNW_REPOURL - repo url base for downloading maven distribution
+@REM   MVNW_USERNAME/MVNW_PASSWORD - user and password for downloading maven
+@REM   MVNW_VERBOSE - true: enable verbose log; others: silence the output
+@REM ----------------------------------------------------------------------------
+
+@IF "%__MVNW_ARG0_NAME__%"=="" (SET __MVNW_ARG0_NAME__=%~nx0)
+@SET __MVNW_CMD__=
+@SET __MVNW_ERROR__=
+@SET __MVNW_PSMODULEP_SAVE=%PSModulePath%
+@SET PSModulePath=
+@FOR /F "usebackq tokens=1* delims==" %%A IN (`powershell -noprofile "& {$scriptDir='%~dp0'; $script='%__MVNW_ARG0_NAME__%'; icm -ScriptBlock ([Scriptblock]::Create((Get-Content -Raw '%~f0'))) -NoNewScope}"`) DO @(
+  IF "%%A"=="MVN_CMD" (set __MVNW_CMD__=%%B) ELSE IF "%%B"=="" (echo %%A) ELSE (echo %%A=%%B)
+)
+@SET PSModulePath=%__MVNW_PSMODULEP_SAVE%
+@SET __MVNW_PSMODULEP_SAVE=
+@SET __MVNW_ARG0_NAME__=
+@SET MVNW_USERNAME=
+@SET MVNW_PASSWORD=
+@IF NOT "%__MVNW_CMD__%"=="" ("%__MVNW_CMD__%" %*)
+@echo Cannot start maven from wrapper >&2 && exit /b 1
+@GOTO :EOF
+: end batch / begin powershell #>
+
+$ErrorActionPreference = "Stop"
+if ($env:MVNW_VERBOSE -eq "true") {
+  $VerbosePreference = "Continue"
+}
+
+# calculate distributionUrl, requires .mvn/wrapper/maven-wrapper.properties
+$distributionUrl = (Get-Content -Raw "$scriptDir/.mvn/wrapper/maven-wrapper.properties" | ConvertFrom-StringData).distributionUrl
+if (!$distributionUrl) {
+  Write-Error "cannot read distributionUrl property in $scriptDir/.mvn/wrapper/maven-wrapper.properties"
+}
+
+switch -wildcard -casesensitive ( $($distributionUrl -replace '^.*/','') ) {
+  "maven-mvnd-*" {
+    $USE_MVND = $true
+    $distributionUrl = $distributionUrl -replace '-bin\.[^.]*$',"-windows-amd64.zip"
+    $MVN_CMD = "mvnd.cmd"
+    break
+  }
+  default {
+    $USE_MVND = $false
+    $MVN_CMD = $script -replace '^mvnw','mvn'
+    break
+  }
+}
+
+# apply MVNW_REPOURL and calculate MAVEN_HOME
+# maven home pattern: ~/.m2/wrapper/dists/{apache-maven-<version>,maven-mvnd-<version>-<platform>}/<hash>
+if ($env:MVNW_REPOURL) {
+  $MVNW_REPO_PATTERN = if ($USE_MVND -eq $False) { "/org/apache/maven/" } else { "/maven/mvnd/" }
+  $distributionUrl = "$env:MVNW_REPOURL$MVNW_REPO_PATTERN$($distributionUrl -replace "^.*$MVNW_REPO_PATTERN",'')"
+}
+$distributionUrlName = $distributionUrl -replace '^.*/',''
+$distributionUrlNameMain = $distributionUrlName -replace '\.[^.]*$','' -replace '-bin$',''
+
+$MAVEN_M2_PATH = "$HOME/.m2"
+if ($env:MAVEN_USER_HOME) {
+  $MAVEN_M2_PATH = "$env:MAVEN_USER_HOME"
+}
+
+if (-not (Test-Path -Path $MAVEN_M2_PATH)) {
+    New-Item -Path $MAVEN_M2_PATH -ItemType Directory | Out-Null
+}
+
+$MAVEN_WRAPPER_DISTS = $null
+if ((Get-Item $MAVEN_M2_PATH).Target[0] -eq $null) {
+  $MAVEN_WRAPPER_DISTS = "$MAVEN_M2_PATH/wrapper/dists"
+} else {
+  $MAVEN_WRAPPER_DISTS = (Get-Item $MAVEN_M2_PATH).Target[0] + "/wrapper/dists"
+}
+
+$MAVEN_HOME_PARENT = "$MAVEN_WRAPPER_DISTS/$distributionUrlNameMain"
+$MAVEN_HOME_NAME = ([System.Security.Cryptography.SHA256]::Create().ComputeHash([byte[]][char[]]$distributionUrl) | ForEach-Object {$_.ToString("x2")}) -join ''
+$MAVEN_HOME = "$MAVEN_HOME_PARENT/$MAVEN_HOME_NAME"
+
+if (Test-Path -Path "$MAVEN_HOME" -PathType Container) {
+  Write-Verbose "found existing MAVEN_HOME at $MAVEN_HOME"
+  Write-Output "MVN_CMD=$MAVEN_HOME/bin/$MVN_CMD"
+  exit $?
+}
+
+if (! $distributionUrlNameMain -or ($distributionUrlName -eq $distributionUrlNameMain)) {
+  Write-Error "distributionUrl is not valid, must end with *-bin.zip, but found $distributionUrl"
+}
+
+# prepare tmp dir
+$TMP_DOWNLOAD_DIR_HOLDER = New-TemporaryFile
+$TMP_DOWNLOAD_DIR = New-Item -Itemtype Directory -Path "$TMP_DOWNLOAD_DIR_HOLDER.dir"
+$TMP_DOWNLOAD_DIR_HOLDER.Delete() | Out-Null
+trap {
+  if ($TMP_DOWNLOAD_DIR.Exists) {
+    try { Remove-Item $TMP_DOWNLOAD_DIR -Recurse -Force | Out-Null }
+    catch { Write-Warning "Cannot remove $TMP_DOWNLOAD_DIR" }
+  }
+}
+
+New-Item -Itemtype Directory -Path "$MAVEN_HOME_PARENT" -Force | Out-Null
+
+# Download and Install Apache Maven
+Write-Verbose "Couldn't find MAVEN_HOME, downloading and installing it ..."
+Write-Verbose "Downloading from: $distributionUrl"
+Write-Verbose "Downloading to: $TMP_DOWNLOAD_DIR/$distributionUrlName"
+
+$webclient = New-Object System.Net.WebClient
+if ($env:MVNW_USERNAME -and $env:MVNW_PASSWORD) {
+  $webclient.Credentials = New-Object System.Net.NetworkCredential($env:MVNW_USERNAME, $env:MVNW_PASSWORD)
+}
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$webclient.DownloadFile($distributionUrl, "$TMP_DOWNLOAD_DIR/$distributionUrlName") | Out-Null
+
+# If specified, validate the SHA-256 sum of the Maven distribution zip file
+$distributionSha256Sum = (Get-Content -Raw "$scriptDir/.mvn/wrapper/maven-wrapper.properties" | ConvertFrom-StringData).distributionSha256Sum
+if ($distributionSha256Sum) {
+  if ($USE_MVND) {
+    Write-Error "Checksum validation is not supported for maven-mvnd. `nPlease disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties."
+  }
+  Import-Module $PSHOME\Modules\Microsoft.PowerShell.Utility -Function Get-FileHash
+  if ((Get-FileHash "$TMP_DOWNLOAD_DIR/$distributionUrlName" -Algorithm SHA256).Hash.ToLower() -ne $distributionSha256Sum) {
+    Write-Error "Error: Failed to validate Maven distribution SHA-256, your Maven distribution might be compromised. If you updated your Maven version, you need to update the specified distributionSha256Sum property."
+  }
+}
+
+# unzip and move
+Expand-Archive "$TMP_DOWNLOAD_DIR/$distributionUrlName" -DestinationPath "$TMP_DOWNLOAD_DIR" | Out-Null
+
+# Find the actual extracted directory name (handles snapshots where filename != directory name)
+$actualDistributionDir = ""
+
+# First try the expected directory name (for regular distributions)
+$expectedPath = Join-Path "$TMP_DOWNLOAD_DIR" "$distributionUrlNameMain"
+$expectedMvnPath = Join-Path "$expectedPath" "bin/$MVN_CMD"
+if ((Test-Path -Path $expectedPath -PathType Container) -and (Test-Path -Path $expectedMvnPath -PathType Leaf)) {
+  $actualDistributionDir = $distributionUrlNameMain
+}
+
+# If not found, search for any directory with the Maven executable (for snapshots)
+if (!$actualDistributionDir) {
+  Get-ChildItem -Path "$TMP_DOWNLOAD_DIR" -Directory | ForEach-Object {
+    $testPath = Join-Path $_.FullName "bin/$MVN_CMD"
+    if (Test-Path -Path $testPath -PathType Leaf) {
+      $actualDistributionDir = $_.Name
+    }
+  }
+}
+
+if (!$actualDistributionDir) {
+  Write-Error "Could not find Maven distribution directory in extracted archive"
+}
+
+Write-Verbose "Found extracted Maven distribution directory: $actualDistributionDir"
+Rename-Item -Path "$TMP_DOWNLOAD_DIR/$actualDistributionDir" -NewName $MAVEN_HOME_NAME | Out-Null
+try {
+  Move-Item -Path "$TMP_DOWNLOAD_DIR/$MAVEN_HOME_NAME" -Destination $MAVEN_HOME_PARENT | Out-Null
+} catch {
+  if (! (Test-Path -Path "$MAVEN_HOME" -PathType Container)) {
+    Write-Error "fail to move MAVEN_HOME"
+  }
+} finally {
+  try { Remove-Item $TMP_DOWNLOAD_DIR -Recurse -Force | Out-Null }
+  catch { Write-Warning "Cannot remove $TMP_DOWNLOAD_DIR" }
+}
+
+Write-Output "MVN_CMD=$MAVEN_HOME/bin/$MVN_CMD"
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\pom.xml ---
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.4</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.civicpulse</groupId>
+    <artifactId>civicpulse-backend</artifactId>
+    <version>1.0.0</version>
+    <name>CivicPulse Backend</name>
+    <description>Smart City Grievance Management System</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>17</maven.compiler.release>
+        <jjwt.version>0.11.5</jjwt.version>
+        <lombok.version>1.18.34</lombok.version>
+    </properties>
+
+    <dependencies>
+        <!-- Spring Boot Core -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+
+        <!-- Database -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- JWT -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Utils -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>2.15.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.drewnoakes</groupId>
+            <artifactId>metadata-extractor</artifactId>
+            <version>2.19.0</version>
+        </dependency>
+
+        <!-- Testing -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Maven Compiler Plugin configured for Java 17 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                    <fork>true</fork>
+                    <compilerArgs>
+                        <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED</arg>
+                        <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED</arg>
+                        <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED</arg>
+                        <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.main=ALL-UNNAMED</arg>
+                        <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED</arg>
+                        <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED</arg>
+                        <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.processing=ALL-UNNAMED</arg>
+                        <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED</arg>
+                        <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED</arg>
+                        <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.jvm=ALL-UNNAMED</arg>
+                    </compilerArgs>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+
+            <!-- Spring Boot Maven Plugin -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\.mvn\wrapper\maven-wrapper.properties ---
+
+wrapperVersion=3.3.4
+distributionType=only-script
+distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.14/apache-maven-3.9.14-bin.zip
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\CivicpulseApplication.java ---
+
+package com.civicpulse;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
+
+@SpringBootApplication
+@EnableScheduling
+public class CivicpulseApplication {
+	public static void main(String[] args) {
+		SpringApplication.run(CivicpulseApplication.class, args);
+	}
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\config\CorsConfig.java ---
+
+package com.civicpulse.config;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.filter.CorsFilter;
+import java.util.List;
+
+@Configuration
+public class CorsConfig {
+
+    @Value("${app.cors.allowed-origins}")
+    private String allowedOrigins;
+
+    @Bean
+    public CorsFilter corsFilter() {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of(allowedOrigins));
+        config.setAllowedMethods(List.of("GET","POST","PUT","DELETE","PATCH","OPTIONS"));
+        config.setAllowedHeaders(List.of("*"));
+        config.setAllowCredentials(true);
+        config.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return new CorsFilter(source);
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\config\DataInitializer.java ---
+
+package com.civicpulse.config;
+
+import com.civicpulse.model.*;
+import com.civicpulse.repository.*;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+@Slf4j
+public class DataInitializer implements CommandLineRunner {
+
+    private final UserRepository       userRepository;
+    private final DepartmentRepository departmentRepository;
+    private final CategoryRepository   categoryRepository;
+    private final PasswordEncoder      passwordEncoder;
+
+    @Override
+    public void run(String... args) {
+        seedDepartments();
+        seedCategories();
+        seedAdminUser();
+    }
+
+    private void seedDepartments() {
+        if (departmentRepository.count() > 0) return;
+
+        departmentRepository.save(Department.builder().name("Water Supply").code("WATER").icon("ðŸš°").slaDays(3).build());
+        departmentRepository.save(Department.builder().name("Street Lighting").code("LIGHT").icon("ðŸ’¡").slaDays(2).build());
+        departmentRepository.save(Department.builder().name("Roads & Infrastructure").code("ROADS").icon("ðŸ›£").slaDays(5).build());
+        departmentRepository.save(Department.builder().name("Sanitation").code("SANITATION").icon("ðŸ—‘").slaDays(2).build());
+        departmentRepository.save(Department.builder().name("Drainage").code("DRAINAGE").icon("ðŸ’§").slaDays(3).build());
+
+        log.info("âœ… Departments seeded.");
+    }
+
+    private void seedCategories() {
+        if (categoryRepository.count() > 0) return;
+
+        Department water     = departmentRepository.findByCode("WATER").orElseThrow();
+        Department light     = departmentRepository.findByCode("LIGHT").orElseThrow();
+        Department roads     = departmentRepository.findByCode("ROADS").orElseThrow();
+        Department sanitation= departmentRepository.findByCode("SANITATION").orElseThrow();
+        Department drainage  = departmentRepository.findByCode("DRAINAGE").orElseThrow();
+
+        categoryRepository.save(Category.builder().name("Water Supply").icon("ðŸš°").department(water).slaDays(3).build());
+        categoryRepository.save(Category.builder().name("Street Lighting").icon("ðŸ’¡").department(light).slaDays(2).build());
+        categoryRepository.save(Category.builder().name("Roads & Potholes").icon("ðŸ›£").department(roads).slaDays(5).build());
+        categoryRepository.save(Category.builder().name("Sanitation / Garbage").icon("ðŸ—‘").department(sanitation).slaDays(2).build());
+        categoryRepository.save(Category.builder().name("Drainage / Waterlogging").icon("ðŸ’§").department(drainage).slaDays(3).build());
+        categoryRepository.save(Category.builder().name("Parks & Public Spaces").icon("ðŸŒ³").department(roads).slaDays(7).build());
+        categoryRepository.save(Category.builder().name("Pest Control").icon("ðŸ›").department(sanitation).slaDays(4).build());
+        categoryRepository.save(Category.builder().name("Electricity").icon("ðŸ”Œ").department(light).slaDays(2).build());
+
+        log.info("âœ… Categories seeded.");
+    }
+
+    private void seedAdminUser() {
+        if (userRepository.existsByEmail("admin@civicpulse.gov")) return;
+
+        userRepository.save(User.builder()
+                .firstName("Municipal")
+                .lastName("Admin")
+                .email("admin@civicpulse.gov")
+                .password(passwordEncoder.encode("Admin@1234"))
+                .phone("+910000000000")
+                .role(Role.ADMIN)
+                .active(true)
+                .emailVerified(true)
+                .build());
+
+        log.info("âœ… Admin user seeded â€” email: admin@civicpulse.gov | password: Admin@1234");
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\config\FileUploadConfig.java ---
+
+package com.civicpulse.config;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+@Configuration
+public class FileUploadConfig implements WebMvcConfigurer {
+
+    @Value("${app.upload.dir}")
+    private String uploadDir;
+
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        Path uploadPath = Paths.get(uploadDir).toAbsolutePath();
+        registry.addResourceHandler("/uploads/**")
+                .addResourceLocations("file:" + uploadPath + "/");
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\controller\AdminController.java ---
+
+package com.civicpulse.controller;
+
+import com.civicpulse.model.Officer;
+import com.civicpulse.repository.OfficerRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/admin")
+@RequiredArgsConstructor
+@CrossOrigin
+public class AdminController {
+
+    private final OfficerRepository officerRepository;
+
+    @PostMapping("/officers")
+    public Officer addOfficer(@RequestBody Officer officer) {
+        return officerRepository.save(officer);
+    }
+
+    @GetMapping("/officers")
+    public List<Officer> getOfficers() {
+        return officerRepository.findAll();
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\controller\AuthController.java ---
+
+package com.civicpulse.controller;
+
+import com.civicpulse.dto.AuthRequest;
+import com.civicpulse.dto.AuthResponse;
+import com.civicpulse.model.User;
+import com.civicpulse.service.AuthService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/auth")
+@RequiredArgsConstructor
+@CrossOrigin
+public class AuthController {
+
+    private final AuthService authService;
+
+    @PostMapping("/login")
+    public AuthResponse login(@RequestBody AuthRequest request) {
+        return authService.login(request);
+    }
+
+    @PostMapping("/register")
+    public String register(@RequestBody User user) {
+        return authService.register(user);
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\controller\GrievanceController.java ---
+
+package com.civicpulse.controller;
+
+import com.civicpulse.model.Grievance;
+import com.civicpulse.service.GrievanceService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/grievances")
+@RequiredArgsConstructor
+@CrossOrigin
+public class GrievanceController {
+
+    private final GrievanceService grievanceService;
+
+    @PostMapping
+    public Grievance create(@RequestBody Grievance grievance) {
+        return grievanceService.createGrievance(grievance);
+    }
+
+    @GetMapping
+    public List<Grievance> getAll() {
+        return grievanceService.getAll();
+    }
+
+    @PutMapping("/{id}")
+    public Grievance updateStatus(@PathVariable Long id,
+                                  @RequestParam String status) {
+        return grievanceService.updateStatus(id, status);
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\controller\OfficerController.java ---
+
+package com.civicpulse.controller;
+
+import com.civicpulse.model.Grievance;
+import com.civicpulse.repository.GrievanceRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/officer")
+@RequiredArgsConstructor
+@CrossOrigin
+public class OfficerController {
+
+    private final GrievanceRepository grievanceRepository;
+
+    @GetMapping("/{officerId}/grievances")
+    public List<Grievance> getAssigned(@PathVariable Long officerId) {
+        // Note the changed method name
+        return grievanceRepository.findByAssignedOfficerId(officerId);
+}
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\AssignmentResponse.java ---
+
+package com.civicpulse.dto;
+
+import lombok.Builder;
+import lombok.Data;
+import java.util.List;
+
+@Data
+@Builder
+public class AssignmentResponse {
+    private Long officerId;
+    private String name;
+    private String avatar;
+    private String departmentName;
+    private List<Integer> assignedZones;
+    private int activeLoad;
+    private String matchType;
+    private boolean recommended;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\AssignRequest.java ---
+
+package com.civicpulse.dto;
+
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+
+@Data
+public class AssignRequest {
+
+    @NotNull
+    private Long grievanceId;
+
+    @NotNull
+    private Long officerId;
+
+    private String assignmentReason;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\AuthRequest.java ---
+
+package com.civicpulse.dto;
+
+import com.civicpulse.model.Role;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+
+@Data
+public class AuthRequest {
+
+    @NotBlank(message = "Email is required")
+    @Email(message = "Invalid email format")
+    private String email;
+
+    @NotBlank(message = "Password is required")
+    private String password;
+
+    @NotNull(message = "Role is required")
+    private Role role;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\AuthResponse.java ---
+
+package com.civicpulse.dto;
+
+import com.civicpulse.model.Role;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class AuthResponse {
+    private String token;
+    private Role role;
+    private Long userId;
+    private String name;
+    private String email;
+
+    
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\FeedbackRequest.java ---
+
+package com.civicpulse.dto;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+
+@Data
+public class FeedbackRequest {
+
+    @NotNull
+    private Long grievanceId;
+
+    @NotNull
+    @Min(1) @Max(5)
+    private Integer rating;
+
+    private String comment;
+    private boolean reopen = false;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\ForgotPasswordRequest.java ---
+
+package com.civicpulse.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class ForgotPasswordRequest {
+
+    @NotBlank @Email
+    private String email;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\GrievanceRequest.java ---
+
+package com.civicpulse.dto;
+
+import com.civicpulse.model.Grievance.Priority;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+
+@Data
+public class GrievanceRequest {
+
+    @NotBlank(message = "Title is required")
+    private String title;
+
+    @NotBlank(message = "Description is required")
+    private String description;
+
+    @NotNull(message = "Category is required")
+    private Long categoryId;
+
+    private Priority priority = Priority.LOW;
+
+    @NotBlank(message = "Location is required")
+    private String location;
+
+    private Integer zone;
+    private Double latitude;
+    private Double longitude;
+    private boolean geoTagVerified = false;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\GrievanceResponse.java ---
+
+package com.civicpulse.dto;
+
+import com.civicpulse.model.Grievance.GrievanceStatus;
+import com.civicpulse.model.Grievance.Priority;
+import lombok.Builder;
+import lombok.Data;
+import java.time.LocalDateTime;
+
+@Data
+@Builder
+public class GrievanceResponse {
+    private Long id;
+    private String grievanceNumber;
+    private String title;
+    private String description;
+    private String category;
+    private Priority priority;
+    private GrievanceStatus status;
+    private String location;
+    private Integer zone;
+    private Double latitude;
+    private Double longitude;
+    private String photoUrl;
+    private boolean geoTagVerified;
+    private Long citizenId;
+    private String citizenName;
+    private Long assignedOfficerId;
+    private String assignedOfficerName;
+    private Long departmentId;
+    private String departmentName;
+    private LocalDateTime slaDeadline;
+    private LocalDateTime submittedAt;
+    private LocalDateTime updatedAt;
+    private LocalDateTime resolvedAt;
+    private String resolutionNote;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\MessageResponse.java ---
+
+package com.civicpulse.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class MessageResponse {
+    private String message;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\OfficerRequest.java ---
+
+package com.civicpulse.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+import java.util.List;
+
+@Data
+public class OfficerRequest {
+
+    @NotBlank private String firstName;
+    @NotBlank private String lastName;
+
+    @NotBlank @Email
+    private String email;
+
+    private String phone;
+
+    @NotBlank
+    private String employeeId;
+
+    @NotNull
+    private Long departmentId;
+
+    @NotNull
+    private List<Integer> assignedZones;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\OfficerResponse.java ---
+
+package com.civicpulse.dto;
+
+import lombok.Builder;
+import lombok.Data;
+import java.util.List;
+
+@Data
+@Builder
+public class OfficerResponse {
+    private Long id;
+    private Long userId;
+    private String name;
+    private String email;
+    private String phone;
+    private String employeeId;
+    private Long departmentId;
+    private String departmentName;
+    private List<Integer> assignedZones;
+    private int activeLoad;
+    private String status;
+    private String createdAt;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\OtpRequest.java ---
+
+package com.civicpulse.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class OtpRequest {
+
+    @NotBlank @Email
+    private String email;
+
+    @NotBlank
+    private String otp;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\RegisterRequest.java ---
+
+package com.civicpulse.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+@Data
+public class RegisterRequest {
+
+    @NotBlank(message = "First name is required")
+    private String firstName;
+
+    @NotBlank(message = "Last name is required")
+    private String lastName;
+
+    @NotBlank(message = "Email is required")
+    @Email(message = "Invalid email format")
+    private String email;
+
+    @NotBlank(message = "Phone is required")
+    private String phone;
+
+    private String address;
+
+    @NotBlank(message = "Password is required")
+    @Size(min = 8, message = "Password must be at least 8 characters")
+    private String password;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\ResetPasswordRequest.java ---
+
+package com.civicpulse.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+@Data
+public class ResetPasswordRequest {
+
+    @NotBlank
+    private String token;
+
+    @NotBlank
+    @Size(min = 8, message = "Password must be at least 8 characters")
+    private String newPassword;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\StatusUpdateRequest.java ---
+
+package com.civicpulse.dto;
+
+import com.civicpulse.model.Grievance.GrievanceStatus;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+
+@Data
+public class StatusUpdateRequest {
+
+    @NotNull
+    private Long grievanceId;
+
+    @NotNull
+    private GrievanceStatus status;
+
+    private String resolutionNote;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\Category.java ---
+
+package com.civicpulse.model;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "categories")
+public class Category {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String name;
+
+    private String icon;
+
+    @ManyToOne
+    @JoinColumn(name = "department_id", nullable = false)
+    private Department department;
+
+    private int slaDays = 3;
+
+    public Category() {}
+
+    public static CategoryBuilder builder() { return new CategoryBuilder(); }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getIcon() { return icon; }
+    public void setIcon(String icon) { this.icon = icon; }
+    public Department getDepartment() { return department; }
+    public void setDepartment(Department department) { this.department = department; }
+    public int getSlaDays() { return slaDays; }
+    public void setSlaDays(int slaDays) { this.slaDays = slaDays; }
+
+    public static class CategoryBuilder {
+        private Long id; private String name; private String icon;
+        private Department department; private int slaDays = 3;
+        public CategoryBuilder id(Long id) { this.id = id; return this; }
+        public CategoryBuilder name(String n) { this.name = n; return this; }
+        public CategoryBuilder icon(String i) { this.icon = i; return this; }
+        public CategoryBuilder department(Department d) { this.department = d; return this; }
+        public CategoryBuilder slaDays(int s) { this.slaDays = s; return this; }
+        public Category build() {
+            Category c = new Category();
+            c.id = this.id; c.name = this.name; c.icon = this.icon;
+            c.department = this.department; c.slaDays = this.slaDays;
+            return c;
+        }
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\Department.java ---
+
+package com.civicpulse.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "departments")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Department {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String name;
+
+    @Column(nullable = false, unique = true)
+    private String code;
+
+    private String icon;
+
+    @Column(nullable = false)
+    private int slaDays = 3;
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\Feedback.java ---
+
+package com.civicpulse.model;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "feedbacks")
+public class Feedback {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "grievance_id", nullable = false)
+    private Grievance grievance;
+
+    @ManyToOne
+    @JoinColumn(name = "citizen_id", nullable = false)
+    private User citizen;
+
+    @Column(nullable = false)
+    private int rating;
+
+    @Column(columnDefinition = "TEXT")
+    private String comment;
+
+    private boolean reopened = false;
+    private LocalDateTime submittedAt;
+
+    public Feedback() {}
+
+    @PrePersist
+    protected void onCreate() { submittedAt = LocalDateTime.now(); }
+
+    public static FeedbackBuilder builder() { return new FeedbackBuilder(); }
+
+    public Long getId() { return id; }
+    public Grievance getGrievance() { return grievance; }
+    public void setGrievance(Grievance grievance) { this.grievance = grievance; }
+    public User getCitizen() { return citizen; }
+    public void setCitizen(User citizen) { this.citizen = citizen; }
+    public int getRating() { return rating; }
+    public void setRating(int rating) { this.rating = rating; }
+    public String getComment() { return comment; }
+    public void setComment(String comment) { this.comment = comment; }
+    public boolean isReopened() { return reopened; }
+    public void setReopened(boolean reopened) { this.reopened = reopened; }
+    public LocalDateTime getSubmittedAt() { return submittedAt; }
+
+    public static class FeedbackBuilder {
+        private Grievance grievance; private User citizen;
+        private int rating; private String comment; private boolean reopened;
+
+        public FeedbackBuilder grievance(Grievance v) { this.grievance = v; return this; }
+        public FeedbackBuilder citizen(User v) { this.citizen = v; return this; }
+        public FeedbackBuilder rating(int v) { this.rating = v; return this; }
+        public FeedbackBuilder comment(String v) { this.comment = v; return this; }
+        public FeedbackBuilder reopened(boolean v) { this.reopened = v; return this; }
+        public Feedback build() {
+            Feedback f = new Feedback();
+            f.grievance = grievance; f.citizen = citizen;
+            f.rating = rating; f.comment = comment; f.reopened = reopened;
+            return f;
+        }
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\Grievance.java ---
+
+package com.civicpulse.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "grievances")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Grievance {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String grievanceNumber;
+
+    @Column(nullable = false)
+    private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    @Enumerated(EnumType.STRING)
+    private Priority priority = Priority.LOW;
+
+    @Enumerated(EnumType.STRING)
+    private GrievanceStatus status = GrievanceStatus.PENDING;
+
+    @Column(columnDefinition = "TEXT")
+    private String location;
+
+    private Integer zone;
+    private Double latitude;
+    private Double longitude;
+    private String photoUrl;
+    private boolean geoTagVerified = false;
+
+    @ManyToOne
+    private Officer officer;
+
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;  
+
+    @ManyToOne
+    @JoinColumn(name = "citizen_id", nullable = false)
+    private User citizen;
+    
+    @ManyToOne
+    @JoinColumn(name = "assigned_officer_id")
+    private Officer assignedOfficer;
+
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department department;
+
+    private LocalDateTime slaDeadline;
+    private LocalDateTime submittedAt;
+    private LocalDateTime updatedAt;
+    private LocalDateTime resolvedAt;
+
+    @Column(columnDefinition = "TEXT")
+    private String resolutionNote;
+
+    private String assignmentReason;
+
+    @PrePersist
+    protected void onCreate() {
+        submittedAt = LocalDateTime.now();
+        updatedAt   = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    public enum Priority   { LOW, MEDIUM, HIGH, CRITICAL }
+    public enum GrievanceStatus {
+        OPEN,PENDING, ASSIGNED, IN_PROGRESS, RESOLVED, CLOSED, REOPENED
+    }
+    
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\Officer.java ---
+
+package com.civicpulse.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "officers")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Officer {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @OneToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @ManyToOne
+    @JoinColumn(name = "department_id", nullable = false)
+    private Department department;
+
+    @Column(nullable = false, unique = true)
+    private String employeeId;
+
+    @Column(nullable = false)
+    private String assignedZones;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private int currentLoad = 0; 
+
+    @Enumerated(EnumType.STRING)
+    @Builder.Default
+    private OfficerStatus status = OfficerStatus.ACTIVE;
+
+    private LocalDateTime createdAt;
+
+    // Manual Getter for currentLoad to bypass Lombok issues
+    public int getCurrentLoad() { 
+        return currentLoad; 
+    }
+
+    // Manual Setter for currentLoad to bypass Lombok issues
+    public void setCurrentLoad(int currentLoad) { 
+        this.currentLoad = currentLoad; 
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        if (status == null) {
+            status = OfficerStatus.ACTIVE;
+        }
+    }
+
+    public enum OfficerStatus {
+        ACTIVE, INACTIVE, ON_LEAVE
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\OtpToken.java ---
+
+package com.civicpulse.model;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "otp_tokens")
+public class OtpToken {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String email;
+
+    @Column(nullable = false)
+    private String otp;
+
+    @Column(nullable = false)
+    private LocalDateTime expiresAt;
+
+    private boolean used = false;
+
+    @Column(nullable = false)
+    private String type;
+
+    public OtpToken() {}
+
+    @PrePersist
+    protected void onCreate() {
+        if (expiresAt == null) {
+            expiresAt = LocalDateTime.now().plusMinutes(5);
+        }
+    }
+
+    public boolean isExpired() {
+        return LocalDateTime.now().isAfter(expiresAt);
+    }
+
+    public static OtpTokenBuilder builder() { return new OtpTokenBuilder(); }
+
+    public Long getId() { return id; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getOtp() { return otp; }
+    public void setOtp(String otp) { this.otp = otp; }
+    public LocalDateTime getExpiresAt() { return expiresAt; }
+    public void setExpiresAt(LocalDateTime expiresAt) { this.expiresAt = expiresAt; }
+    public boolean isUsed() { return used; }
+    public void setUsed(boolean used) { this.used = used; }
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
+
+    public static class OtpTokenBuilder {
+        private String email, otp, type;
+        private LocalDateTime expiresAt;
+        private boolean used = false;
+
+        public OtpTokenBuilder email(String v) { this.email = v; return this; }
+        public OtpTokenBuilder otp(String v) { this.otp = v; return this; }
+        public OtpTokenBuilder type(String v) { this.type = v; return this; }
+        public OtpTokenBuilder expiresAt(LocalDateTime v) { this.expiresAt = v; return this; }
+        public OtpTokenBuilder used(boolean v) { this.used = v; return this; }
+        public OtpToken build() {
+            OtpToken t = new OtpToken();
+            t.email = email; t.otp = otp; t.type = type;
+            t.expiresAt = expiresAt; t.used = used;
+            return t;
+        }
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\Role.java ---
+
+package com.civicpulse.model;
+
+
+public enum Role {
+    CITIZEN,
+    ADMIN,
+    OFFICER
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\User.java ---
+
+package com.civicpulse.model;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "users")
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String firstName;
+
+    @Column(nullable = false)
+    private String lastName;
+
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    @Column(nullable = false)
+    private String password;
+
+    private String phone;
+    private String address;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
+
+    @Column(nullable = false)
+    private boolean active = false;
+
+    @Column(nullable = false)
+    private boolean emailVerified = false;
+
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+    public User() {}
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() { updatedAt = LocalDateTime.now(); }
+
+    public String getFullName() { return firstName + " " + lastName; }
+
+    public static UserBuilder builder() { return new UserBuilder(); }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+    public Role getRole() { return role; }
+    public void setRole(Role role) { this.role = role; }
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
+    public boolean isEmailVerified() { return emailVerified; }
+    public void setEmailVerified(boolean emailVerified) { this.emailVerified = emailVerified; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+
+    public static class UserBuilder {
+        private String firstName, lastName, email, password, phone, address;
+        private Role role;
+        private boolean active = false, emailVerified = false;
+
+        public UserBuilder firstName(String v) { this.firstName = v; return this; }
+        public UserBuilder lastName(String v) { this.lastName = v; return this; }
+        public UserBuilder email(String v) { this.email = v; return this; }
+        public UserBuilder password(String v) { this.password = v; return this; }
+        public UserBuilder phone(String v) { this.phone = v; return this; }
+        public UserBuilder address(String v) { this.address = v; return this; }
+        public UserBuilder role(Role v) { this.role = v; return this; }
+        public UserBuilder active(boolean v) { this.active = v; return this; }
+        public UserBuilder emailVerified(boolean v) { this.emailVerified = v; return this; }
+        public User build() {
+            User u = new User();
+            u.firstName = firstName; u.lastName = lastName;
+            u.email = email; u.password = password;
+            u.phone = phone; u.address = address;
+            u.role = role; u.active = active;
+            u.emailVerified = emailVerified;
+            return u;
+        }
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\CategoryRepository.java ---
+
+package com.civicpulse.repository;
+
+import com.civicpulse.model.Category;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface CategoryRepository extends JpaRepository<Category, Long> {
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\DepartmentRepository.java ---
+
+package com.civicpulse.repository;
+
+import com.civicpulse.model.Department;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.Optional;
+
+@Repository
+public interface DepartmentRepository extends JpaRepository<Department, Long> {
+    Optional<Department> findByCode(String code);
+    Optional<Department> findByName(String name);
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\FeedbackRepository.java ---
+
+package com.civicpulse.repository;
+
+import com.civicpulse.model.Feedback;
+import com.civicpulse.model.Grievance;
+import com.civicpulse.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface FeedbackRepository extends JpaRepository<Feedback, Long> {
+    Optional<Feedback> findByGrievance(Grievance grievance);
+    List<Feedback> findByCitizen(User citizen);
+    boolean existsByGrievance(Grievance grievance);
+
+    @Query("SELECT AVG(f.rating) FROM Feedback f")
+    Double findAverageRating();
+
+    @Query("SELECT AVG(f.rating) FROM Feedback f WHERE f.grievance.assignedOfficer.id = :officerId")
+    Double findAverageRatingByOfficer(Long officerId);
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\GrievanceRepository.java ---
+
+package com.civicpulse.repository;
+
+import com.civicpulse.model.Grievance;
+import com.civicpulse.model.Grievance.GrievanceStatus;
+import com.civicpulse.model.Officer;
+import com.civicpulse.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface GrievanceRepository extends JpaRepository<Grievance, Long> {
+
+    Optional<Grievance> findByGrievanceNumber(String grievanceNumber);
+
+    List<Grievance> findByCitizenOrderBySubmittedAtDesc(User citizen);
+
+    List<Grievance> findByAssignedOfficerOrderBySubmittedAtDesc(Officer officer);
+
+    List<Grievance> findAllByOrderBySubmittedAtDesc();
+    List<Grievance> findByAssignedOfficerId(Long officerId);
+    List<Grievance> findByStatus(GrievanceStatus status);
+    
+    List<Grievance> findByAssignedOfficerAndStatus(Officer officer, GrievanceStatus status);
+
+    @Query("SELECT COUNT(g) FROM Grievance g WHERE g.assignedOfficer = :officer AND g.status NOT IN ('RESOLVED', 'CLOSED')")
+    int countActiveByOfficer(@Param("officer") Officer officer);
+
+    @Query("SELECT COUNT(g) FROM Grievance g WHERE g.status = :status")
+    long countByStatus(@Param("status") GrievanceStatus status);
+
+    @Query("SELECT g FROM Grievance g WHERE g.department.id = :deptId ORDER BY g.submittedAt DESC")
+    List<Grievance> findByDepartmentId(@Param("deptId") Long deptId);
+
+    @Query("SELECT g.zone, COUNT(g) FROM Grievance g GROUP BY g.zone ORDER BY COUNT(g) DESC")
+    List<Object[]> countByZone();
+
+    @Query("SELECT g.category, COUNT(g) FROM Grievance g GROUP BY g.category ORDER BY COUNT(g) DESC")
+    List<Object[]> countByCategory();
+
+    @Query("SELECT g.department.name, COUNT(g) FROM Grievance g GROUP BY g.department.name")
+    List<Object[]> countByDepartmentGrouped();
+
+    @Query("SELECT g.department.name, COUNT(g) FROM Grievance g GROUP BY g.department.name")
+    List<Object[]> countByDepartment();
+
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\OfficerRepository.java ---
+
+package com.civicpulse.repository;
+
+import com.civicpulse.model.Department;
+import com.civicpulse.model.Officer;
+import com.civicpulse.model.Officer.OfficerStatus;
+import com.civicpulse.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface OfficerRepository extends JpaRepository<Officer, Long> {
+    Optional<Officer> findByUser(User user);
+    Optional<Officer> findByUserId(Long userId);
+    List<Officer> findByDepartment(Department department);
+    List<Officer> findByDepartmentAndStatus(Department department, OfficerStatus status);
+    List<Officer> findByStatus(OfficerStatus status);
+    boolean existsByEmployeeId(String employeeId);
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\OtpRepository.java ---
+
+package com.civicpulse.repository;
+
+import com.civicpulse.model.OtpToken;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.Optional;
+
+@Repository
+public interface OtpRepository extends JpaRepository<OtpToken, Long> {
+
+    Optional<OtpToken> findTopByEmailAndTypeAndUsedFalseOrderByIdDesc(
+            String email, String type
+    );
+
+    Optional<OtpToken> findByEmail(String email);
+    
+    @Modifying
+    @Transactional
+    @Query("UPDATE OtpToken o SET o.used = true WHERE o.email = :email AND o.type = :type")
+    void invalidateAllByEmailAndType(String email, String type);
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\UserRepository.java ---
+
+package com.civicpulse.repository;
+
+import com.civicpulse.model.Role;
+import com.civicpulse.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.Optional;
+import java.util.List;
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByEmail(String email);
+    boolean existsByEmail(String email);
+    List<User> findByRole(Role role);
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\security\CustomUserDetailsService.java ---
+
+package com.civicpulse.security;
+
+import com.civicpulse.model.User;
+import com.civicpulse.repository.UserRepository;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.*;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class CustomUserDetailsService implements UserDetailsService {
+
+    private final UserRepository userRepository;
+
+    public CustomUserDetailsService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
+
+        return new org.springframework.security.core.userdetails.User(
+                user.getEmail(),
+                user.getPassword(),
+                List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
+        );
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\security\JwtFilter.java ---
+
+package com.civicpulse.security;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+import java.io.IOException;
+
+@Component
+@RequiredArgsConstructor
+public class JwtFilter extends OncePerRequestFilter {
+
+    private final JwtUtil jwtUtil;
+    private final CustomUserDetailsService userDetailsService;
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain filterChain)
+            throws ServletException, IOException {
+
+        final String authHeader = request.getHeader("Authorization");
+
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        final String token = authHeader.substring(7);
+
+        if (!jwtUtil.isTokenValid(token)) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        final String email = jwtUtil.extractEmail(token);
+
+        if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+            UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+            UsernamePasswordAuthenticationToken authToken =
+                    new UsernamePasswordAuthenticationToken(
+                            userDetails, null, userDetails.getAuthorities()
+                    );
+            authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+            SecurityContextHolder.getContext().setAuthentication(authToken);
+        }
+
+        filterChain.doFilter(request, response);
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\security\JwtUtil.java ---
+
+package com.civicpulse.security;
+
+import io.jsonwebtoken.*;
+import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+import javax.crypto.SecretKey;
+import java.util.Date;
+
+@Component
+public class JwtUtil {
+
+    @Value("${app.jwt.secret}")
+    private String secret;
+
+    @Value("${app.jwt.expiration}")
+    private long expiration;
+
+    private SecretKey getSigningKey() {
+        return Keys.hmacShaKeyFor(secret.getBytes());
+    }
+
+    public String generateToken(String email, String role) {
+        return Jwts.builder()
+                .setSubject(email)
+                .claim("role", role)
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + expiration))
+                .signWith(getSigningKey(), SignatureAlgorithm.HS256) // Specify algorithm for 0.11.x
+                .compact();
+    }
+
+    public String extractEmail(String token) {
+        return parseClaims(token).getSubject();
+    }
+
+    public String extractRole(String token) {
+        return parseClaims(token).get("role", String.class);
+    }
+
+    public boolean isTokenValid(String token) {
+        try {
+            parseClaims(token);
+            return true;
+        } catch (JwtException | IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    private Claims parseClaims(String token) {
+        // Use parserBuilder() and getBody() for 0.11.5
+        return Jwts.parserBuilder()
+                .setSigningKey(getSigningKey())
+                .build()
+                .parseClaimsJws(token)
+                .getBody();
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\security\SecurityConfig.java ---
+
+package com.civicpulse.security;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity
+@RequiredArgsConstructor
+public class SecurityConfig {
+
+    private final JwtFilter jwtFilter;
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+                .csrf(AbstractHttpConfigurer::disable)
+                .sessionManagement(s ->
+                        s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
+                        // Public endpoints
+                        .requestMatchers(
+                                "/api/auth/**",
+                                "/api/files/**"
+                        ).permitAll()
+                        // Citizen only
+                        .requestMatchers("/api/grievances/mine").hasRole("CITIZEN")
+                        .requestMatchers("/api/grievances/submit").hasRole("CITIZEN")
+                        .requestMatchers("/api/feedback/**").hasAnyRole("CITIZEN")
+                        // Officer only
+                        .requestMatchers("/api/grievances/assigned").hasRole("OFFICER")
+                        .requestMatchers("/api/officer/**").hasRole("OFFICER")
+                        // Admin only
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/reports/admin").hasRole("ADMIN")
+                        // Shared authenticated
+                        .anyRequest().authenticated()
+                )
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+
+        return http.build();
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(
+            AuthenticationConfiguration config) throws Exception {
+        return config.getAuthenticationManager();
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\AssignmentService.java ---
+
+package com.civicpulse.service;
+
+import com.civicpulse.model.Grievance;
+import com.civicpulse.model.Officer;
+import com.civicpulse.repository.OfficerRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.Comparator;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class AssignmentService {
+
+    private final OfficerRepository officerRepository;
+
+    public Officer assignOfficer(Grievance grievance) {
+
+        // Step 1: Get officers by department
+        List<Officer> officers = officerRepository
+                .findByDepartment(grievance.getDepartment());
+
+        if (officers.isEmpty()) {
+            throw new RuntimeException("No officers available");
+        }
+
+        // Step 2: Sort by least workload
+        officers.sort(Comparator.comparingInt(Officer::getCurrentLoad));
+
+        Officer selected = officers.get(0);
+
+        // Step 3: Increase workload
+        selected.setCurrentLoad(selected.getCurrentLoad() + 1);
+        officerRepository.save(selected);
+
+        return selected;
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\AuthService.java ---
+
+package com.civicpulse.service;
+
+import com.civicpulse.dto.AuthRequest;
+import com.civicpulse.dto.AuthResponse;
+import com.civicpulse.model.User;
+import com.civicpulse.repository.UserRepository;
+import com.civicpulse.security.JwtUtil;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class AuthService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
+
+    public AuthResponse login(AuthRequest request) {
+    User user = userRepository.findByEmail(request.getEmail())
+            .orElseThrow(() -> new RuntimeException("User not found"));
+
+    if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+        throw new RuntimeException("Invalid password");
+    }
+
+    String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
+
+    // Populate all fields so the frontend gets the User ID and Role
+    return AuthResponse.builder()
+            .token(token)
+            .userId(user.getId())
+            .role(user.getRole())
+            .email(user.getEmail())
+            .name(user.getFirstName() + " " + user.getLastName())
+            .build();
+}
+
+    public String register(User user) {
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        userRepository.save(user);
+        return "User registered successfully";
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\EmailService.java ---
+
+package com.civicpulse.service;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class EmailService {
+
+    private final JavaMailSender mailSender;
+
+    public void sendEmail(String to, String subject, String body) {
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setTo(to);
+        message.setSubject(subject);
+        message.setText(body);
+        mailSender.send(message);
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\FileStorageService.java ---
+
+package com.civicpulse.service;
+
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.File;
+import java.io.IOException;
+
+@Service
+public class FileStorageService {
+
+    private final String uploadDir = "uploads/";
+
+    public String saveFile(MultipartFile file) throws IOException {
+
+        File dir = new File(uploadDir);
+        if (!dir.exists()) dir.mkdirs();
+
+        String filePath = uploadDir + file.getOriginalFilename();
+        file.transferTo(new File(filePath));
+
+        return filePath;
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\GrievanceService.java ---
+
+package com.civicpulse.service;
+
+import com.civicpulse.model.Grievance;
+import com.civicpulse.repository.GrievanceRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class GrievanceService {
+
+    private final GrievanceRepository grievanceRepository;
+    private final AssignmentService assignmentService;
+
+    public Grievance createGrievance(Grievance grievance) {
+        // Sets status to the PENDING enum from your model
+        grievance.setStatus(Grievance.GrievanceStatus.PENDING);
+
+        // This matches 'private Officer assignedOfficer' in your Grievance model
+        grievance.setAssignedOfficer(assignmentService.assignOfficer(grievance));
+
+        return grievanceRepository.save(grievance);
+    }
+
+    public List<Grievance> getAll() {
+        return grievanceRepository.findAll();
+    }
+
+    public Grievance updateStatus(Long id, String status) {
+        Grievance g = grievanceRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Grievance not found"));
+
+        // Safely convert string to your model's enum
+        try {
+            g.setStatus(Grievance.GrievanceStatus.valueOf(status.toUpperCase()));
+        } catch (IllegalArgumentException e) {
+            throw new RuntimeException("Invalid status provided: " + status);
+        }
+    
+        return grievanceRepository.save(g);
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\OtpService.java ---
+
+package com.civicpulse.service;
+
+import com.civicpulse.model.OtpToken;
+import com.civicpulse.repository.OtpRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.Random;
+
+@Service
+@RequiredArgsConstructor
+public class OtpService {
+
+    private final OtpRepository otpRepository;
+
+    public String generateOtp(String email) {
+        String otp = String.valueOf(new Random().nextInt(900000) + 100000);
+
+        // This matches your manual OtpToken.OtpTokenBuilder exactly
+        OtpToken token = OtpToken.builder()
+                .email(email)
+                .otp(otp)
+                .type("REGISTER")
+                .expiresAt(LocalDateTime.now().plusMinutes(5))
+                .build();
+
+        otpRepository.save(token);
+        return otp;
+    }
+
+    public boolean validateOtp(String email, String otp) {
+        OtpToken token = otpRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("OTP not found"));
+
+        // Use the getOtp() and isExpired() methods from your manual OtpToken class
+        return token.getOtp().equals(otp) && !token.isExpired();
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\ReportService.java ---
+
+package com.civicpulse.service;
+
+import com.civicpulse.model.Grievance;
+import com.civicpulse.repository.GrievanceRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class ReportService {
+
+    private final GrievanceRepository grievanceRepository;
+
+    public long totalGrievances() {
+        return grievanceRepository.count();
+    }
+
+    public long resolvedGrievances() {
+        // Correctly references the RESOLVED enum constant
+        return grievanceRepository.countByStatus(Grievance.GrievanceStatus.RESOLVED);
+    }
+
+    public long pendingGrievances() {
+        // Changed from OPEN to PENDING to match your latest requirement
+        return grievanceRepository.countByStatus(Grievance.GrievanceStatus.PENDING);
+    }
+
+    public Map<String, Long> departmentStats() {
+        // Fetches data grouped by department from the repository
+        List<Object[]> results = grievanceRepository.countByDepartmentGrouped();
+        
+        // Maps the Object array (Index 0 = Name, Index 1 = Count) into a Map
+        return results.stream()
+            .collect(Collectors.toMap(
+                result -> (String) result[0],  
+                result -> (Long) result[1]     
+            ));
+    }
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\resources\application.properties ---
+
+# â”€â”€ Server â”€â”€
+server.port=8080
+
+# â”€â”€ MySQL Database â”€â”€
+spring.datasource.url=jdbc:mysql://localhost:3306/civicpulse_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+spring.datasource.username=root
+spring.datasource.password=root
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# â”€â”€ JPA / Hibernate â”€â”€
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+spring.jpa.properties.hibernate.format_sql=true
+
+# â”€â”€ JWT â”€â”€
+app.jwt.secret=CivicPulse2026SecretKeyForJWTTokenGenerationMustBe256BitsLong!
+app.jwt.expiration=86400000
+
+# â”€â”€ File Upload â”€â”€
+spring.servlet.multipart.enabled=true
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+app.upload.dir=uploads
+
+# â”€â”€ Email (Gmail SMTP) â”€â”€
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=rfranklinvasanth@gmail.com
+spring.mail.password=13F3A6V8
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+spring.mail.properties.mail.smtp.starttls.required=true
+
+# â”€â”€ OTP â”€â”€
+app.otp.expiry.minutes=5
+
+# â”€â”€ CORS â”€â”€
+app.cors.allowed-origins=http://localhost:4200
+
+# â”€â”€ Logging â”€â”€
+logging.level.com.civicpulse=INFO
+logging.level.org.springframework.security=WARN
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\test\java\com\civicpulse\CivicpulseBackendApplicationTests.java ---
+
+package com.civicpulse;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class CivicpulseBackendApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\target\classes\application.properties ---
+
+# â”€â”€ Server â”€â”€
+server.port=8080
+
+# â”€â”€ MySQL Database â”€â”€
+spring.datasource.url=jdbc:mysql://localhost:3306/civicpulse_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+spring.datasource.username=root
+spring.datasource.password=root
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# â”€â”€ JPA / Hibernate â”€â”€
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+spring.jpa.properties.hibernate.format_sql=true
+
+# â”€â”€ JWT â”€â”€
+app.jwt.secret=CivicPulse2026SecretKeyForJWTTokenGenerationMustBe256BitsLong!
+app.jwt.expiration=86400000
+
+# â”€â”€ File Upload â”€â”€
+spring.servlet.multipart.enabled=true
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+app.upload.dir=uploads
+
+# â”€â”€ Email (Gmail SMTP) â”€â”€
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=rfranklinvasanth@gmail.com
+spring.mail.password=13F3A6V8
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+spring.mail.properties.mail.smtp.starttls.required=true
+
+# â”€â”€ OTP â”€â”€
+app.otp.expiry.minutes=5
+
+# â”€â”€ CORS â”€â”€
+app.cors.allowed-origins=http://localhost:4200
+
+# â”€â”€ Logging â”€â”€
+logging.level.com.civicpulse=INFO
+logging.level.org.springframework.security=WARN
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\target\maven-status\maven-compiler-plugin\compile\default-compile\createdFiles.lst ---
+
+
+--- File: C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\target\maven-status\maven-compiler-plugin\compile\default-compile\inputFiles.lst ---
+
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\CivicpulseApplication.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\config\CorsConfig.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\config\DataInitializer.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\config\FileUploadConfig.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\controller\AdminController.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\controller\AuthController.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\controller\GrievanceController.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\controller\OfficerController.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\AssignmentResponse.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\AssignRequest.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\AuthRequest.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\AuthResponse.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\FeedbackRequest.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\ForgotPasswordRequest.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\GrievanceRequest.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\GrievanceResponse.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\MessageResponse.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\OfficerRequest.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\OfficerResponse.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\OtpRequest.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\RegisterRequest.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\ResetPasswordRequest.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\dto\StatusUpdateRequest.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\Category.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\Department.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\Feedback.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\Grievance.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\Officer.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\OtpToken.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\Role.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\model\User.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\CategoryRepository.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\DepartmentRepository.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\FeedbackRepository.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\GrievanceRepository.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\OfficerRepository.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\OtpRepository.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\repository\UserRepository.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\security\CustomUserDetailsService.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\security\JwtFilter.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\security\JwtUtil.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\security\SecurityConfig.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\AssignmentService.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\AuthService.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\EmailService.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\FileStorageService.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\GrievanceService.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\OtpService.java
+C:\Users\rfran\Desktop\INFOSYS INTERNSHIP\civicpulse-backend\civicpulse-backend\src\main\java\com\civicpulse\service\ReportService.java

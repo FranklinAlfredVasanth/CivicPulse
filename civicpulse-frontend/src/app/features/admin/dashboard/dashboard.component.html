@@ -1,0 +1,155 @@
+<div class="page-wrapper">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <div class="sidebar-role">🛡 Administrator</div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <a class="nav-item active" routerLink="/admin/dashboard">🛡 Dashboard</a>
+      <a class="nav-item" routerLink="/admin/analytics">📊 Analytics</a>
+      <div class="nav-section">Manage</div>
+      <a class="nav-item" routerLink="/admin/manage-grievances">📋 Grievances</a>
+      <a class="nav-item" routerLink="/admin/manage-officers">👥 Officers</a>
+      <a class="nav-item" routerLink="/admin/notifications">🔔 Alerts</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">{{ adminName.charAt(0) }}</div>
+        <div class="user-info">
+          <div class="user-name">{{ adminName }}</div>
+          <div class="user-role">Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">Admin Dashboard</div>
+      <div class="topbar-right">
+        <span class="live-badge"><span class="live-dot"></span>Live</span>
+        <button class="btn-outline btn-sm" (click)="navigate('/admin/analytics')">Export Report</button>
+        <button class="btn-teal btn-sm" (click)="autoAssignAll()">⚡ Auto-Assign All</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div *ngIf="loading" class="loading-wrap"><mat-spinner diameter="36"></mat-spinner></div>
+
+      <ng-container *ngIf="!loading">
+
+        <!-- Engine banner -->
+        <div class="engine-banner">
+          <span class="engine-icon">⚡</span>
+          <div class="engine-info">
+            <strong>Smart Auto-Assignment Engine</strong>
+            <span>Zone-based + Load-balanced · Picks the best-fit officer per complaint automatically</span>
+          </div>
+          <div class="engine-stats">
+            <div><span class="engine-num">{{ stats.autoAssignedToday }}</span><span class="engine-label">Auto-assigned today</span></div>
+            <div><span class="engine-num amber">{{ stats.unassigned }}</span><span class="engine-label">Pending review</span></div>
+          </div>
+          <button class="btn-teal btn-sm" (click)="autoAssignAll()">Auto-Assign All →</button>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="stat-grid">
+          <div class="stat-card stat-total">
+            <div class="stat-icon">📊</div>
+            <div class="stat-num">{{ stats.total }}</div>
+            <div class="stat-label">Total (This Month)</div>
+          </div>
+          <div class="stat-card stat-pending">
+            <div class="stat-icon">🔴</div>
+            <div class="stat-num">{{ stats.unassigned }}</div>
+            <div class="stat-label">Unassigned</div>
+          </div>
+          <div class="stat-card stat-progress">
+            <div class="stat-icon">🔵</div>
+            <div class="stat-num">{{ stats.inProgress }}</div>
+            <div class="stat-label">In Progress</div>
+          </div>
+          <div class="stat-card stat-resolved">
+            <div class="stat-icon">🟢</div>
+            <div class="stat-num">{{ stats.resolved }}</div>
+            <div class="stat-label">Resolved</div>
+          </div>
+        </div>
+
+        <!-- Officer load map -->
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <span class="card-title">Officer Load Map</span>
+            <span class="card-link" (click)="navigate('/admin/manage-officers')">Manage officers →</span>
+          </div>
+          <div class="officer-load-grid">
+            <div class="load-card" *ngFor="let o of officerLoads"
+              [style.border-color]="o.activeLoad >= 10 ? 'rgba(220,38,38,0.4)' : '#e2ded5'"
+              [style.background]="o.activeLoad >= 10 ? '#fee2e2' : '#f5f2eb'">
+              <div class="load-header">
+                <div class="load-avatar"
+                  [style.background]="getLoadColor(o.activeLoad)">
+                  {{ o.avatar }}
+                </div>
+                <div>
+                  <div class="load-name">{{ o.name }}</div>
+                  <div class="load-dept">{{ o.departmentName }}</div>
+                </div>
+              </div>
+              <div class="load-bar-row">
+                <div class="load-bar-track">
+                  <div class="load-bar-fill"
+                    [style.width.%]="getLoadBarPct(o.activeLoad)"
+                    [style.background]="getLoadColor(o.activeLoad)"></div>
+                </div>
+                <span class="load-num" [style.color]="getLoadColor(o.activeLoad)">
+                  {{ o.activeLoad }}
+                </span>
+              </div>
+              <div class="load-status" [style.color]="getLoadColor(o.activeLoad)">
+                {{ getLoadLabel(o.activeLoad) }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent grievances -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Recent Grievances</span>
+            <span class="card-link" (click)="navigate('/admin/manage-grievances')">View all →</span>
+          </div>
+          <table class="data-table" *ngIf="recentGrievances.length; else noData">
+            <thead>
+              <tr><th>ID</th><th>Title</th><th>Dept</th><th>Priority</th><th>Status</th><th>Assigned To</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let g of recentGrievances"
+                (click)="navigate('/admin/manage-grievances')" class="clickable-row">
+                <td class="mono">#{{ g.grievanceNumber }}</td>
+                <td><strong>{{ g.title }}</strong></td>
+                <td class="text-slate">{{ g.departmentName || '—' }}</td>
+                <td>
+                  <span class="priority-dot"
+                    [style.background]="g.priority === 'CRITICAL' || g.priority === 'HIGH' ? '#dc2626' :
+                                       g.priority === 'MEDIUM' ? '#d97706' : '#16a34a'">
+                  </span>
+                  {{ g.priority | titlecase }}
+                </td>
+                <td><span class="status-chip" [ngClass]="getStatusClass(g.status)">{{ g.status | titlecase }}</span></td>
+                <td class="text-slate">{{ g.assignedOfficerName || '—' }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <ng-template #noData>
+            <div class="empty-state">No grievances found.</div>
+          </ng-template>
+        </div>
+
+      </ng-container>
+    </div>
+  </main>
+</div>

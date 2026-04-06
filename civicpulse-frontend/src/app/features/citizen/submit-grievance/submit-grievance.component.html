@@ -1,0 +1,169 @@
+<div class="page-wrapper">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <div class="sidebar-role">🏘 Citizen</div>
+    <nav class="sidebar-nav">
+      <a class="nav-item" routerLink="/citizen/dashboard">🏠 Dashboard</a>
+      <a class="nav-item active" routerLink="/citizen/submit">✏️ File Complaint</a>
+      <a class="nav-item" routerLink="/citizen/my-complaints">📋 My Complaints</a>
+      <a class="nav-item" routerLink="/citizen/feedback">⭐ Feedback</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">File a New Complaint</div>
+    </div>
+
+    <div class="content">
+      <div class="form-container">
+
+        <div class="page-header">
+          <h2 class="page-title">File a New Complaint</h2>
+          <p class="page-sub">Describe your civic issue — our team will review and assign it within 24 hours.</p>
+        </div>
+
+        <div class="card">
+          <form [formGroup]="submitForm" (ngSubmit)="onSubmit()">
+
+            <!-- Title -->
+            <div class="form-group">
+              <label class="form-label">Complaint Title *</label>
+              <input class="form-input" type="text" formControlName="title"
+                placeholder="Brief title (e.g. Broken street light near bus stop)"
+                [class.input-error]="f['title'].invalid && f['title'].touched">
+              <span class="field-error" *ngIf="f['title'].invalid && f['title'].touched">
+                Title must be at least 5 characters.
+              </span>
+            </div>
+
+            <!-- Category + Priority -->
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Category *</label>
+                <select class="form-select" formControlName="categoryId"
+                  [class.input-error]="f['categoryId'].invalid && f['categoryId'].touched">
+                  <option value="">Select category…</option>
+                  <option *ngFor="let c of categories" [value]="c.id">
+                    {{ c.icon }} {{ c.name }}
+                  </option>
+                </select>
+                <span class="field-error" *ngIf="f['categoryId'].invalid && f['categoryId'].touched">
+                  Please select a category.
+                </span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Priority *</label>
+                <select class="form-select" formControlName="priority">
+                  <option *ngFor="let p of priorities" [value]="p.value">{{ p.label }}</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+              <label class="form-label">Description *</label>
+              <textarea class="form-textarea" formControlName="description"
+                placeholder="Describe the issue in detail — when it started, how it affects you, any relevant context…"
+                [class.input-error]="f['description'].invalid && f['description'].touched"></textarea>
+              <span class="field-error" *ngIf="f['description'].invalid && f['description'].touched">
+                Description must be at least 15 characters.
+              </span>
+            </div>
+
+            <!-- Location -->
+            <div class="form-group">
+              <label class="form-label">Location / Address *</label>
+              <textarea class="form-textarea addr-textarea" formControlName="location"
+                placeholder="Type the full address — street name, area, nearby landmark"
+                [class.input-error]="f['location'].invalid && f['location'].touched"></textarea>
+              <span class="field-error" *ngIf="f['location'].invalid && f['location'].touched">
+                Please enter the location of the issue.
+              </span>
+            </div>
+
+            <!-- Photo upload -->
+            <div class="form-group">
+              <label class="form-label">
+                Photo Evidence *
+                <span class="label-note">(must contain GPS geo-tag)</span>
+              </label>
+
+              <!-- Upload zone — shown when idle -->
+              <div class="upload-zone" *ngIf="geoState === 'idle'"
+                (click)="fileInput.click()">
+                <input #fileInput type="file" accept="image/jpeg,image/png,image/webp"
+                  style="display:none" (change)="onFileSelected($event)">
+                <div class="upload-icon">📸</div>
+                <p><span class="link-text">Click to upload</span> or drag &amp; drop photos</p>
+                <p class="upload-note">JPG / PNG / WEBP · Max 5 MB · <strong>GPS EXIF data required</strong></p>
+              </div>
+
+              <!-- Verifying state -->
+              <div class="geo-panel geo-verifying" *ngIf="geoState === 'verifying'">
+                <span class="geo-icon">🔍</span>
+                <div class="geo-text">
+                  <strong>Verifying GPS geo-tag…</strong>
+                  <span>Reading EXIF location data from photo</span>
+                </div>
+                <mat-spinner diameter="22"></mat-spinner>
+              </div>
+
+              <!-- Success state -->
+              <div class="geo-panel geo-success" *ngIf="geoState === 'success'">
+                <div class="geo-header">
+                  <span class="geo-icon">✅</span>
+                  <div class="geo-text">
+                    <strong>Geo-tag Verified</strong>
+                    <span>GPS coordinates extracted and validated</span>
+                  </div>
+                  <div class="geo-coords">
+                    <span>Lat: {{ geoResult.latitude }}° N</span>
+                    <span>Lng: {{ geoResult.longitude }}° E</span>
+                  </div>
+                </div>
+                <div class="geo-meta">
+                  <div><span class="meta-label">Captured</span><strong>{{ geoResult.timestamp | date:'dd MMM yyyy · hh:mm a' }}</strong></div>
+                  <div><span class="meta-label">Device</span><strong>{{ geoResult.device }}</strong></div>
+                  <div><span class="meta-label">Accuracy</span><strong class="green-text">±{{ geoResult.accuracy }}m ✓</strong></div>
+                </div>
+                <div class="geo-file-row">
+                  <img [src]="photoPreview" class="photo-thumb" alt="preview">
+                  <div class="file-info">
+                    <strong>{{ selectedFile?.name }}</strong><br>
+                    <span class="meta-label">{{ photoSizeStr }}</span>
+                  </div>
+                  <button type="button" class="btn-outline btn-sm" (click)="resetPhoto()">Remove ✕</button>
+                </div>
+              </div>
+
+              <!-- Failed state -->
+              <div class="geo-panel geo-failed" *ngIf="geoState === 'failed'">
+                <span class="geo-icon">❌</span>
+                <div class="geo-text">
+                  <strong>No GPS Data Found</strong>
+                  <span>{{ geoResult.reason }}</span>
+                </div>
+                <button type="button" class="btn-outline btn-sm" (click)="resetPhoto()">Try Again</button>
+              </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+              <button class="btn-teal" type="submit" [disabled]="submitting">
+                <span *ngIf="!submitting">Submit Complaint →</span>
+                <mat-spinner *ngIf="submitting" diameter="18"></mat-spinner>
+              </button>
+              <button class="btn-outline" type="button" (click)="cancel()">Cancel</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</div>

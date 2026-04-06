@@ -1,0 +1,53 @@
+<div class="otp-wrapper">
+  <div class="otp-card">
+
+    <button class="back-btn" (click)="goBack()">← Back</button>
+
+    <div class="otp-icon">📧</div>
+    <h2 class="otp-title">Check your inbox</h2>
+    <p class="otp-subtitle">
+      We've sent a 6-digit verification code to<br>
+      <strong>{{ email }}</strong>
+    </p>
+
+    <!-- Error -->
+    <div class="error-banner" *ngIf="errorMessage">⚠ {{ errorMessage }}</div>
+
+    <!-- OTP boxes -->
+    <label class="form-label" style="text-align:center;display:block;margin-bottom:10px;">
+      Enter Verification Code
+    </label>
+    <div class="otp-boxes">
+      <input
+        *ngFor="let digit of otp; let i = index"
+        [id]="'otp-' + i"
+        class="otp-box"
+        [class.filled]="otp[i]"
+        type="text"
+        inputmode="numeric"
+        maxlength="1"
+        [value]="otp[i]"
+        (input)="onInput($event, i)"
+        (keydown)="onKeyDown($event, i)">
+    </div>
+
+    <!-- Timer -->
+    <div class="otp-timer" *ngIf="!canResend">
+      Code expires in
+      <span class="countdown">{{ formattedTime }}</span>
+    </div>
+
+    <button class="btn-primary" (click)="verify()" [disabled]="loading || fullOtp.length < 6">
+      <span *ngIf="!loading">Verify &amp; Activate Account →</span>
+      <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+    </button>
+
+    <p class="resend-row">
+      Didn't receive it?
+      <span class="link-text" [class.disabled]="!canResend" (click)="resend()">
+        {{ canResend ? 'Resend code now' : 'Resend code' }}
+      </span>
+    </p>
+
+  </div>
+</div>

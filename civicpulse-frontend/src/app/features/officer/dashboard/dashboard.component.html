@@ -1,0 +1,119 @@
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <div class="sidebar-role">🔧 Dept. Officer</div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Work</div>
+      <a class="nav-item active" routerLink="/officer/dashboard">🏠 Dashboard</a>
+      <a class="nav-item" routerLink="/officer/assigned">📋 My Assignments</a>
+      <a class="nav-item" routerLink="/officer/my-performance">📊 My Performance</a>
+      <div class="nav-section">Account</div>
+      <a class="nav-item" routerLink="/officer/notifications">🔔 Notifications</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">{{ officerName.charAt(0) }}</div>
+        <div class="user-info">
+          <div class="user-name">{{ officerName }}</div>
+          <div class="user-role">Officer</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">Officer Dashboard</div>
+      <button class="btn-teal btn-sm" (click)="goToAll()">View All Assignments</button>
+    </div>
+
+    <div class="content">
+      <div *ngIf="loading" class="loading-wrap"><mat-spinner diameter="36"></mat-spinner></div>
+
+      <ng-container *ngIf="!loading">
+
+        <div class="page-header">
+          <h2 class="page-title">{{ getGreeting() }}, {{ officerName }} 🔧</h2>
+          <p class="page-sub">Here are your active assignments for today.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-grid">
+          <div class="stat-card stat-pending">
+            <div class="stat-icon">📥</div>
+            <div class="stat-num">{{ stats.assigned }}</div>
+            <div class="stat-label">Assigned to Me</div>
+          </div>
+          <div class="stat-card stat-progress">
+            <div class="stat-icon">🔧</div>
+            <div class="stat-num">{{ stats.inProgress }}</div>
+            <div class="stat-label">In Progress</div>
+          </div>
+          <div class="stat-card stat-resolved">
+            <div class="stat-icon">✅</div>
+            <div class="stat-num">{{ stats.resolvedMonth }}</div>
+            <div class="stat-label">Resolved This Month</div>
+          </div>
+        </div>
+
+        <!-- Urgent cases -->
+        <div class="card" *ngIf="urgent.length">
+          <div class="card-header">
+            <span class="card-title">🚨 Urgent — Needs Immediate Attention</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr><th>ID</th><th>Issue</th><th>Priority</th><th>SLA Deadline</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let g of urgent">
+                <td class="mono">#{{ g.grievanceNumber }}</td>
+                <td><strong>{{ g.title }}</strong></td>
+                <td>
+                  <span class="priority-dot" [style.background]="getPriorityColor(g.priority)"></span>
+                  {{ g.priority | titlecase }}
+                </td>
+                <td class="mono-sm" [style.color]="g.slaDeadline ? '#d97706' : '#64748b'">
+                  {{ g.slaDeadline ? (g.slaDeadline | date:'dd MMM') : '—' }}
+                </td>
+                <td><span class="status-chip" [ngClass]="getStatusClass(g.status)">{{ g.status | titlecase }}</span></td>
+                <td>
+                  <button class="btn-teal btn-xs" (click)="goToUpdate(g.id)">
+                    {{ g.status === 'ASSIGNED' ? 'Start Work' : 'Update' }}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- All assigned -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">All Assignments</span>
+            <span class="card-link" (click)="goToAll()">View all →</span>
+          </div>
+          <table class="data-table" *ngIf="assigned.length; else noData">
+            <thead>
+              <tr><th>ID</th><th>Title</th><th>Location</th><th>SLA</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let g of assigned | slice:0:6">
+                <td class="mono">#{{ g.grievanceNumber }}</td>
+                <td>{{ g.title }}</td>
+                <td class="text-slate">{{ g.location | slice:0:28 }}…</td>
+                <td class="mono-sm text-slate">{{ g.slaDeadline ? (g.slaDeadline | date:'dd MMM') : '—' }}</td>
+                <td><span class="status-chip" [ngClass]="getStatusClass(g.status)">{{ g.status | titlecase }}</span></td>
+                <td><button class="btn-outline btn-xs" (click)="goToUpdate(g.id)">Update</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <ng-template #noData>
+            <div class="empty-state">No assignments yet. 🎉</div>
+          </ng-template>
+        </div>
+
+      </ng-container>
+    </div>
+  </main>
+</div>

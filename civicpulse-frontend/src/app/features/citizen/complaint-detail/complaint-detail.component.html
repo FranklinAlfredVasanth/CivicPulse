@@ -1,0 +1,84 @@
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <div class="sidebar-role">🏘 Citizen</div>
+    <nav class="sidebar-nav">
+      <a class="nav-item" routerLink="/citizen/dashboard">🏠 Dashboard</a>
+      <a class="nav-item" routerLink="/citizen/submit">✏️ File Complaint</a>
+      <a class="nav-item active" routerLink="/citizen/my-complaints">📋 My Complaints</a>
+      <a class="nav-item" routerLink="/citizen/feedback">⭐ Feedback</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <button class="back-btn" (click)="goBack()">← My Complaints</button>
+      <div class="topbar-title" *ngIf="grievance">#{{ grievance.grievanceNumber }}</div>
+    </div>
+
+    <div class="content">
+      <div *ngIf="loading" class="loading-wrap"><mat-spinner diameter="36"></mat-spinner></div>
+
+      <ng-container *ngIf="!loading && grievance">
+
+        <div class="card">
+          <!-- Header -->
+          <div class="detail-header">
+            <div>
+              <div class="mono-id">#{{ grievance.grievanceNumber }}</div>
+              <h2 class="detail-title">{{ grievance.title }}</h2>
+            </div>
+            <span class="status-chip" [ngClass]="getStatusClass(grievance.status)">
+              {{ grievance.status | titlecase }}
+            </span>
+          </div>
+
+          <!-- Meta -->
+          <div class="meta-grid">
+            <div class="meta-item"><span class="meta-label">Category</span><strong>{{ grievance.category }}</strong></div>
+            <div class="meta-item"><span class="meta-label">Location</span><strong>{{ grievance.location }}</strong></div>
+            <div class="meta-item"><span class="meta-label">Filed</span><strong>{{ grievance.submittedAt | date:'dd MMM yyyy' }}</strong></div>
+            <div class="meta-item"><span class="meta-label">Assigned To</span><strong>{{ grievance.assignedOfficerName || '—' }}</strong></div>
+            <div class="meta-item"><span class="meta-label">SLA Deadline</span>
+              <strong [class.text-amber]="grievance.slaDeadline">
+                {{ grievance.slaDeadline ? (grievance.slaDeadline | date:'dd MMM yyyy') : '—' }}
+              </strong>
+            </div>
+            <div class="meta-item"><span class="meta-label">Geo-tag</span>
+              <strong class="text-green" *ngIf="grievance.geoTagVerified">✓ Verified</strong>
+              <strong class="text-slate" *ngIf="!grievance.geoTagVerified">—</strong>
+            </div>
+          </div>
+
+          <!-- Progress tracker -->
+          <div class="section-label">Progress</div>
+          <div class="progress-track">
+            <div *ngFor="let step of steps; let i = index"
+              class="progress-step"
+              [class.done]="i < getCurrentStep()"
+              [class.current]="i === getCurrentStep()">
+              <div class="step-dot">{{ i < getCurrentStep() ? '✓' : (i === getCurrentStep() ? '⚙' : (i+1)) }}</div>
+              <div class="step-label">{{ step }}</div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="section-label">Description</div>
+          <p class="description-text">{{ grievance.description }}</p>
+
+          <!-- Resolution note -->
+          <div class="resolution-note" *ngIf="grievance.resolutionNote">
+            <span>✅</span>
+            <div>{{ grievance.resolutionNote }}</div>
+          </div>
+
+          <!-- Feedback button -->
+          <div class="actions" *ngIf="isResolved()">
+            <button class="btn-teal" (click)="goToFeedback()">⭐ Rate This Resolution</button>
+          </div>
+        </div>
+
+      </ng-container>
+    </div>
+  </main>
+</div>

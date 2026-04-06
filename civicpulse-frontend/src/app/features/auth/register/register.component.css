@@ -1,0 +1,140 @@
+/* Re-use login layout — same wrapper/left/right/card/form styles */
+.auth-wrapper, .auth-left, .auth-right, .auth-card,
+.auth-brand, .brand-civic, .auth-tagline, .auth-title,
+.auth-subtitle, .form-label, .form-input, .field-error,
+.input-error, .input-icon-wrap, .input-icon,
+.btn-primary, .link-text, .error-banner {
+  /* Inherited from login — same CSS vars used */
+}
+
+.auth-wrapper {
+  display: flex; min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+}
+.auth-left {
+  flex: 1; background: #0d1117;
+  display: flex; flex-direction: column;
+  justify-content: center; padding: 60px;
+  position: relative; overflow: hidden;
+}
+.auth-left::before {
+  content: ''; position: absolute;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle,rgba(20,184,166,0.15) 0%,transparent 70%);
+  top: -100px; left: -100px;
+}
+.auth-brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 42px; font-weight: 800;
+  color: #fff; letter-spacing: -1px;
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+.brand-civic { color: #14b8a6; }
+.auth-tagline {
+  color: rgba(255,255,255,0.5);
+  font-size: 15px; line-height: 1.7;
+  max-width: 340px; position: relative; z-index: 1;
+}
+.auth-right {
+  width: 520px;
+  display: flex; align-items: center;
+  justify-content: center; padding: 40px;
+  background: #f5f2eb; overflow-y: auto;
+}
+.auth-card { width: 100%; }
+
+.back-btn {
+  background: none; border: none;
+  cursor: pointer; font-size: 13px;
+  color: #64748b; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 4px;
+  font-family: 'DM Sans', sans-serif;
+}
+.back-btn:hover { color: #0f766e; }
+
+.auth-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px; font-weight: 700;
+  color: #0d1117; margin-bottom: 4px;
+}
+.auth-subtitle { color: #64748b; font-size: 13px; margin-bottom: 20px; }
+
+/* Form */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block; font-size: 11px; font-weight: 600;
+  color: #64748b; text-transform: uppercase;
+  letter-spacing: 0.5px; margin-bottom: 5px;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 10px 13px;
+  border: 1.5px solid #e2ded5; border-radius: 8px;
+  font-size: 13.5px; font-family: 'DM Sans', sans-serif;
+  background: #fff; color: #0d1117;
+  outline: none; box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: #0f766e;
+}
+.form-textarea { resize: vertical; min-height: 64px; }
+.input-error  { border-color: #dc2626 !important; }
+.field-error  { font-size: 11px; color: #dc2626; margin-top: 3px; display: block; }
+
+.phone-row { display: flex; gap: 8px; }
+.phone-row .form-select { width: 82px; flex-shrink: 0; }
+.phone-row .form-input  { flex: 1; }
+
+.input-icon-wrap { position: relative; }
+.input-icon {
+  position: absolute; right: 12px; top: 50%;
+  transform: translateY(-50%); cursor: pointer; font-size: 14px; color: #64748b;
+}
+.input-icon-wrap .form-input { padding-right: 42px; }
+
+/* Password strength */
+.strength-bar-track {
+  height: 4px; background: #e2ded5;
+  border-radius: 2px; margin-top: 6px; overflow: hidden;
+}
+.strength-bar-fill {
+  height: 100%; border-radius: 2px; transition: all 0.3s;
+}
+.strength-label { font-size: 11px; margin-top: 3px; display: block; font-weight: 500; }
+
+/* Terms */
+.terms-row {
+  display: flex; align-items: flex-start;
+  gap: 10px; margin-bottom: 16px; font-size: 12px; color: #64748b;
+}
+.terms-row input { margin-top: 2px; cursor: pointer; }
+.terms-row label { cursor: pointer; line-height: 1.5; }
+
+/* Buttons */
+.btn-primary {
+  width: 100%; padding: 12px;
+  background: #0f766e; color: #fff;
+  border: none; border-radius: 8px;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; font-family: 'Syne', sans-serif;
+  transition: background 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-primary:hover:not(:disabled) { background: #0d6b63; }
+.btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.link-text { color: #0f766e; cursor: pointer; font-weight: 500; }
+.link-text:hover { text-decoration: underline; }
+
+.login-link {
+  text-align: center; margin-top: 14px;
+  font-size: 13px; color: #64748b;
+}
+
+.error-banner {
+  background: #fee2e2; color: #dc2626;
+  border: 1px solid rgba(220,38,38,0.2);
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 12px; margin-bottom: 14px;
+}

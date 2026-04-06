@@ -1,0 +1,99 @@
+<div class="auth-wrapper">
+
+  <!-- Left panel -->
+  <div class="auth-left">
+    <div class="auth-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <p class="auth-tagline">
+      Smart City Grievance &amp; Feedback Management Portal.<br>
+      Your voice, tracked and resolved.
+    </p>
+  </div>
+
+  <!-- Right panel -->
+  <div class="auth-right">
+    <div class="auth-card">
+
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-subtitle">Sign in to your CivicPulse account</p>
+
+      <!-- Role tabs -->
+      <div class="role-tabs">
+        <button
+          *ngFor="let r of roles"
+          class="role-tab"
+          [class.active]="selectedRole === r.key"
+          (click)="selectRole(r.key)"
+          type="button">
+          {{ r.icon }} {{ r.label }}
+        </button>
+      </div>
+
+      <!-- Role hint -->
+      <div class="role-hint"
+        [class.hint-citizen]="selectedRole === 'CITIZEN'"
+        [class.hint-admin]="selectedRole === 'ADMIN'"
+        [class.hint-officer]="selectedRole === 'OFFICER'">
+        {{ roleHints[selectedRole] }}
+      </div>
+
+      <!-- Error banner -->
+      <div class="error-banner" *ngIf="errorMessage">
+        ⚠ {{ errorMessage }}
+      </div>
+
+      <!-- Login form -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input
+            class="form-input"
+            type="email"
+            formControlName="email"
+            placeholder="you@example.com"
+            [class.input-error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+          <span class="field-error"
+            *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            Enter a valid email address.
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-icon-wrap">
+            <input
+              class="form-input"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="••••••••"
+              [class.input-error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <span class="input-icon" (click)="togglePassword()">
+              {{ showPassword ? '🙈' : '👁' }}
+            </span>
+          </div>
+          <span class="field-error"
+            *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            Password is required.
+          </span>
+        </div>
+
+        <div class="forgot-row">
+          <span class="link-text" (click)="goToForgot()">Forgot password?</span>
+        </div>
+
+        <button class="btn-primary" type="submit" [disabled]="loading">
+          <span *ngIf="!loading">Sign In →</span>
+          <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+        </button>
+
+      </form>
+
+      <!-- Register link — only for citizens -->
+      <p class="register-link" *ngIf="selectedRole === 'CITIZEN'">
+        New citizen?
+        <span class="link-text" (click)="goToRegister()">Create an account →</span>
+      </p>
+
+    </div>
+  </div>
+</div>

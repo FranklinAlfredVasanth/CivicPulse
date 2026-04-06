@@ -1,0 +1,85 @@
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <div class="sidebar-role">🔧 Dept. Officer</div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Work</div>
+      <a class="nav-item" routerLink="/officer/dashboard">🏠 Dashboard</a>
+      <a class="nav-item active" routerLink="/officer/assigned">📋 My Assignments</a>
+      <a class="nav-item" routerLink="/officer/my-performance">📊 My Performance</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">My Assignments</div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <span>🔍</span>
+          <input placeholder="Search…" (input)="onSearch($any($event.target).value)">
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div *ngIf="loading" class="loading-wrap"><mat-spinner diameter="36"></mat-spinner></div>
+
+      <ng-container *ngIf="!loading">
+
+        <div class="filter-row">
+          <button *ngFor="let f of filters"
+            class="filter-chip" [class.active]="activeFilter === f.key"
+            (click)="setFilter(f.key)">
+            {{ f.label }} ({{ getCount(f.key) }})
+          </button>
+        </div>
+
+        <div class="card">
+          <table class="data-table" *ngIf="filteredGrievances.length; else empty">
+            <thead>
+              <tr>
+                <th>ID</th><th>Title</th><th>Location</th>
+                <th>Priority</th><th>SLA</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let g of filteredGrievances">
+                <td class="mono">#{{ g.grievanceNumber }}</td>
+                <td>
+                  <strong>{{ g.title }}</strong>
+                  <span class="sla-badge" *ngIf="isSlaRisk(g)">⚠ SLA today</span>
+                </td>
+                <td class="text-slate">{{ g.location | slice:0:28 }}…</td>
+                <td>
+                  <span class="priority-dot" [style.background]="getPriorityColor(g.priority)"></span>
+                  {{ g.priority | titlecase }}
+                </td>
+                <td class="mono-sm"
+                  [style.color]="isSlaRisk(g) ? '#dc2626' : '#64748b'">
+                  {{ g.slaDeadline ? (g.slaDeadline | date:'dd MMM') : '—' }}
+                </td>
+                <td>
+                  <span class="status-chip" [ngClass]="getStatusClass(g.status)">
+                    {{ g.status | titlecase }}
+                  </span>
+                </td>
+                <td>
+                  <button class="btn-teal btn-xs"
+                    *ngIf="g.status !== 'RESOLVED' && g.status !== 'CLOSED'"
+                    (click)="goToUpdate(g.id)">
+                    {{ g.status === 'ASSIGNED' ? 'Start' : 'Update' }}
+                  </button>
+                  <span class="text-green text-xs" *ngIf="g.status === 'RESOLVED'">✓ Done</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <ng-template #empty>
+            <div class="empty-state">No assignments match the filter.</div>
+          </ng-template>
+        </div>
+
+      </ng-container>
+    </div>
+  </main>
+</div>

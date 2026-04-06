@@ -1,0 +1,72 @@
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <div class="sidebar-role">🏘 Citizen</div>
+    <nav class="sidebar-nav">
+      <a class="nav-item" routerLink="/citizen/dashboard">🏠 Dashboard</a>
+      <a class="nav-item" routerLink="/citizen/submit">✏️ File Complaint</a>
+      <a class="nav-item" routerLink="/citizen/my-complaints">📋 My Complaints</a>
+      <a class="nav-item active" routerLink="/citizen/feedback">⭐ Feedback</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar"><div class="topbar-title">Feedback & Ratings</div></div>
+    <div class="content">
+
+      <div class="page-header">
+        <h2 class="page-title">Feedback & Ratings</h2>
+        <p class="page-sub">Rate resolved complaints and help us improve city services.</p>
+      </div>
+
+      <div *ngIf="loading" class="loading-wrap"><mat-spinner diameter="36"></mat-spinner></div>
+
+      <ng-container *ngIf="!loading">
+
+        <div *ngIf="!feedbackList.length" class="empty-state">
+          No resolved complaints to rate yet. 🎉
+        </div>
+
+        <div class="feedback-card" *ngFor="let item of feedbackList">
+          <div class="fb-id">{{ item.grievanceNumber }} · Resolved {{ item.resolvedAt | date:'dd MMM yyyy' }}</div>
+          <div class="fb-title">{{ item.title }}</div>
+
+          <div class="resolution-note" *ngIf="item.resolutionNote">
+            <span>✅</span>
+            <span>{{ item.resolutionNote }}</span>
+          </div>
+
+          <!-- Already submitted -->
+          <div class="submitted-msg" *ngIf="item.submitted">
+            <span class="text-green">✓ Feedback submitted — Thank you!</span>
+          </div>
+
+          <!-- Rating form -->
+          <ng-container *ngIf="!item.submitted">
+            <p class="rating-prompt">How satisfied are you with this resolution?</p>
+            <div class="stars">
+              <span *ngFor="let s of stars"
+                class="star"
+                [class.filled]="s <= item.rating"
+                (click)="setRating(item, s)">★</span>
+            </div>
+            <div class="form-group" style="margin-top:14px;">
+              <label class="form-label">Optional Comment</label>
+              <textarea class="form-textarea" [(ngModel)]="item.comment"
+                placeholder="Share your experience…"></textarea>
+            </div>
+            <div class="fb-actions">
+              <button class="btn-teal btn-sm" (click)="submitFeedback(item)"
+                [disabled]="submitting[item.grievanceId]">
+                <span *ngIf="!submitting[item.grievanceId]">Submit Feedback</span>
+                <mat-spinner *ngIf="submitting[item.grievanceId]" diameter="16"></mat-spinner>
+              </button>
+              <button class="btn-danger btn-sm" (click)="reopenIssue(item)">Reopen Issue</button>
+            </div>
+          </ng-container>
+
+        </div>
+      </ng-container>
+    </div>
+  </main>
+</div>

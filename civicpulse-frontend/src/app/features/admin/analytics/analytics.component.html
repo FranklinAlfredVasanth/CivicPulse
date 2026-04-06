@@ -1,0 +1,169 @@
+<div class="page-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-civic">Civic</span>Pulse</div>
+    <div class="sidebar-role">🛡 Administrator</div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <a class="nav-item" routerLink="/admin/dashboard">🛡 Dashboard</a>
+      <a class="nav-item active" routerLink="/admin/analytics">📊 Analytics</a>
+      <div class="nav-section">Manage</div>
+      <a class="nav-item" routerLink="/admin/manage-grievances">📋 Grievances</a>
+      <a class="nav-item" routerLink="/admin/manage-officers">👥 Officers</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">Analytics & Reports</div>
+      <div class="topbar-right">
+        <select class="filter-select" (change)="onMonthChange($any($event.target).value)">
+          <option *ngFor="let m of months" [value]="m">{{ m }}</option>
+        </select>
+        <button class="btn-teal btn-sm" (click)="downloadReport()">Download Report</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div *ngIf="loading" class="loading-wrap"><mat-spinner diameter="36"></mat-spinner></div>
+
+      <ng-container *ngIf="!loading && analytics">
+
+        <!-- KPI row -->
+        <div class="stat-grid">
+          <div class="stat-card stat-total">
+            <div class="stat-icon">📈</div>
+            <div class="stat-num">{{ analytics.totalComplaints }}</div>
+            <div class="stat-label">Total Complaints</div>
+          </div>
+          <div class="stat-card stat-resolved">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-num">{{ analytics.avgResolutionDays }}d</div>
+            <div class="stat-label">Avg. Resolution Time</div>
+          </div>
+          <div class="stat-card stat-progress">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-num">{{ analytics.slaCompliancePct }}%</div>
+            <div class="stat-label">SLA Compliance</div>
+          </div>
+          <div class="stat-card stat-pending">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-num">{{ analytics.avgCitizenRating }}</div>
+            <div class="stat-label">Avg. Citizen Rating</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+
+          <!-- Complaints by category -->
+          <div class="card">
+            <div class="card-title">Complaints by Category</div>
+            <div class="bar-chart">
+              <div class="bar-row" *ngFor="let c of analytics.byCategory">
+                <span class="bar-label">{{ c.icon }} {{ c.category }}</span>
+                <div class="bar-track">
+                  <div class="bar-fill teal-bar"
+                    [style.width.%]="getBarWidth(c.count, getMaxCategory())"></div>
+                </div>
+                <span class="bar-val">{{ c.count }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLA by dept -->
+          <div class="card">
+            <div class="card-title">SLA Performance by Department</div>
+            <div class="bar-chart">
+              <div class="bar-row" *ngFor="let s of analytics.slaByDept">
+                <span class="bar-label">{{ s.department }}</span>
+                <div class="bar-track">
+                  <div class="bar-fill"
+                    [style.width.%]="s.compliance"
+                    [style.background]="getSlaColor(s.compliance)"></div>
+                </div>
+                <span class="bar-val">{{ s.compliance }}%</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Resolution overview + zone map -->
+        <div class="grid-2">
+
+          <!-- Donut chart -->
+          <div class="card">
+            <div class="card-title">Resolution Status Overview</div>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 120 120" width="130" height="130">
+                <circle cx="60" cy="60" r="45" fill="none" stroke="#e2ded5" stroke-width="18"/>
+                <circle cx="60" cy="60" r="45" fill="none" stroke="#16a34a" stroke-width="18"
+                  [attr.stroke-dasharray]="(analytics.resolutionOverview.resolved / analytics.resolutionOverview.total * 282) + ' 282'"
+                  stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="45" fill="none" stroke="#0f766e" stroke-width="18"
+                  [attr.stroke-dasharray]="(analytics.resolutionOverview.inProgress / analytics.resolutionOverview.total * 282) + ' 282'"
+                  [attr.stroke-dashoffset]="-(analytics.resolutionOverview.resolved / analytics.resolutionOverview.total * 282)"
+                  transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="45" fill="none" stroke="#d97706" stroke-width="18"
+                  [attr.stroke-dasharray]="(analytics.resolutionOverview.pending / analytics.resolutionOverview.total * 282) + ' 282'"
+                  [attr.stroke-dashoffset]="-(analytics.resolutionOverview.resolved / analytics.resolutionOverview.total * 282 + analytics.resolutionOverview.inProgress / analytics.resolutionOverview.total * 282)"
+                  transform="rotate(-90 60 60)"/>
+                <text x="60" y="56" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0d1117">
+                  {{ analytics.resolutionOverview.total }}
+                </text>
+                <text x="60" y="70" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#64748b">total</text>
+              </svg>
+              <div class="donut-legend">
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:#16a34a"></div>
+                  <div>
+                    <div class="legend-num">{{ analytics.resolutionOverview.resolved }} Resolved</div>
+                    <div class="legend-sub">{{ (analytics.resolutionOverview.resolved / analytics.resolutionOverview.total * 100).toFixed(0) }}% of total</div>
+                  </div>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:#0f766e"></div>
+                  <div>
+                    <div class="legend-num">{{ analytics.resolutionOverview.inProgress }} In Progress</div>
+                    <div class="legend-sub">{{ (analytics.resolutionOverview.inProgress / analytics.resolutionOverview.total * 100).toFixed(0) }}% of total</div>
+                  </div>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:#d97706"></div>
+                  <div>
+                    <div class="legend-num">{{ analytics.resolutionOverview.pending }} Pending</div>
+                    <div class="legend-sub">{{ (analytics.resolutionOverview.pending / analytics.resolutionOverview.total * 100).toFixed(0) }}% of total</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zone heat map -->
+          <div class="card">
+            <div class="card-title">Complaint Heat Map — City Zones</div>
+            <div class="zone-map">
+              <ng-container *ngFor="let z of analytics.byZone">
+                <div class="zone-dot"
+                  [class.zone-hot]="z.level === 'HIGH'"
+                  [class.zone-warm]="z.level === 'MEDIUM'"
+                  [class.zone-cool]="z.level === 'LOW'"
+                  [style.width.px]="z.level === 'HIGH' ? 52 : z.level === 'MEDIUM' ? 38 : 26"
+                  [style.height.px]="z.level === 'HIGH' ? 52 : z.level === 'MEDIUM' ? 38 : 26"
+                  [matTooltip]="z.zoneName + ': ' + z.count + ' complaints'">
+                  {{ z.count }}
+                </div>
+              </ng-container>
+              <div class="zone-legend">
+                <span><span class="zone-leg-dot hot"></span>High</span>
+                <span><span class="zone-leg-dot warm"></span>Medium</span>
+                <span><span class="zone-leg-dot cool"></span>Low</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </ng-container>
+    </div>
+  </main>
+</div>
